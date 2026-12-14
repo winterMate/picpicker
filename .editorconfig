@@ -1,0 +1,100 @@
+root = true
+
+[*]
+charset = utf-8
+end_of_line = lf
+insert_final_newline = true
+trim_trailing_whitespace = true
+indent_style = space
+indent_size = 4
+
+[*.{json,yml,yaml,csproj,props,axaml,resx,slnx}]
+indent_size = 2
+
+[*.cs]
+# Microsoft .NET conventions
+csharp_style_namespace_declarations = file_scoped:warning
+csharp_using_directive_placement = outside_namespace:warning
+dotnet_sort_system_directives_first = true
+csharp_style_var_for_built_in_types = true:suggestion
+csharp_style_var_when_type_is_apparent = true:suggestion
+csharp_style_var_elsewhere = true:suggestion
+csharp_prefer_braces = true:warning
+csharp_new_line_before_open_brace = all
+dotnet_style_qualification_for_field = false:warning
+dotnet_style_qualification_for_property = false:warning
+dotnet_style_qualification_for_method = false:warning
+dotnet_style_readonly_field = true:warning
+dotnet_style_require_accessibility_modifiers = for_non_interface_members:warning
+
+# Private fields that hold state: _camelCase
+dotnet_naming_rule.private_fields_underscore.symbols = private_fields
+dotnet_naming_rule.private_fields_underscore.style = underscore_camel
+dotnet_naming_rule.private_fields_underscore.severity = warning
+dotnet_naming_symbols.private_fields.applicable_kinds = field
+dotnet_naming_symbols.private_fields.applicable_accessibilities = private
+dotnet_naming_style.underscore_camel.capitalization = camel_case
+dotnet_naming_style.underscore_camel.required_prefix = _
+
+# Shared read-only values are named like the constants they stand in for: PascalCase
+dotnet_naming_rule.static_readonly_pascal.symbols = static_readonly_fields
+dotnet_naming_rule.static_readonly_pascal.style = pascal
+dotnet_naming_rule.static_readonly_pascal.severity = warning
+dotnet_naming_symbols.static_readonly_fields.applicable_kinds = field
+dotnet_naming_symbols.static_readonly_fields.required_modifiers = static, readonly
+
+# Constants: PascalCase
+dotnet_naming_rule.constants_pascal.symbols = constants
+dotnet_naming_rule.constants_pascal.style = pascal
+dotnet_naming_rule.constants_pascal.severity = warning
+dotnet_naming_symbols.constants.applicable_kinds = field
+dotnet_naming_symbols.constants.required_modifiers = const
+dotnet_naming_style.pascal.capitalization = pascal_case
+
+# Result<TValue, TError> deliberately offers static factory methods on a generic type.
+dotnet_diagnostic.CA1000.severity = none
+
+# The rule takes every enum member that starts with "Reserved" for a placeholder;
+# RecipientNameError.ReservedDeviceName says what is wrong with a name.
+dotnet_diagnostic.CA1700.severity = none
+
+# With nullable reference types the compiler already checks that no null is passed.
+dotnet_diagnostic.CA1062.severity = none
+
+# The threading analyzers are written for Visual Studio extensions; these rules assume its
+# JoinableTaskFactory, which a desktop application with one UI thread has no use for.
+dotnet_diagnostic.VSTHRD001.severity = none
+dotnet_diagnostic.VSTHRD003.severity = none
+dotnet_diagnostic.VSTHRD010.severity = none
+dotnet_diagnostic.VSTHRD012.severity = none
+# Where an await continues is the subject of CA2007, which applies to Core alone (below).
+dotnet_diagnostic.VSTHRD111.severity = none
+# The ones that matter here: no async void, no async lambda where nobody can await it, no
+# blocking wait on a task, no task left unobserved, "Async" in the name of what returns a task.
+dotnet_diagnostic.VSTHRD002.severity = warning
+dotnet_diagnostic.VSTHRD100.severity = warning
+dotnet_diagnostic.VSTHRD101.severity = warning
+dotnet_diagnostic.VSTHRD103.severity = warning
+dotnet_diagnostic.VSTHRD110.severity = warning
+dotnet_diagnostic.VSTHRD200.severity = warning
+
+# In Core every await says where it continues: ConfigureAwait(true) where the project, which is
+# only ever changed from the thread of the caller, is touched afterwards, else ConfigureAwait(false).
+# The App continues on the UI thread throughout and the tests have no such thread, so neither says it.
+dotnet_diagnostic.CA2007.severity = none
+
+[src/PicPicker.Core/**.cs]
+dotnet_diagnostic.CA2007.severity = warning
+
+[tests/**.cs]
+# xunit finds only public test classes.
+dotnet_diagnostic.CA1515.severity = none
+# What a test creates lives exactly as long as the test.
+dotnet_diagnostic.CA2000.severity = none
+# Tests read and write their few small files synchronously.
+dotnet_diagnostic.CA1849.severity = none
+dotnet_diagnostic.VSTHRD103.severity = none
+# Tests hand lists to the code under test as they are.
+dotnet_diagnostic.CA1002.severity = none
+# Test names are sentences, with or without a task behind them.
+dotnet_diagnostic.VSTHRD200.severity = none

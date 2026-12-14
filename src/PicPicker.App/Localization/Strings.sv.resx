@@ -1,0 +1,614 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <data name="PluralRule" xml:space="preserve">
+    <value>one-other</value>
+    <comment>Plural rule of this language: one-other, zero-one-other, one-few-many or other. See PluralRules.cs.</comment>
+  </data>
+  <data name="Menu_Project" xml:space="preserve">
+    <value>Projekt</value>
+  </data>
+  <data name="Menu_NewProject" xml:space="preserve">
+    <value>Nytt projekt…</value>
+  </data>
+  <data name="Menu_OpenProject" xml:space="preserve">
+    <value>Öppna projekt…</value>
+  </data>
+  <data name="Menu_RecentProjects" xml:space="preserve">
+    <value>Senaste projekt</value>
+  </data>
+  <data name="Menu_EditSourceFolders" xml:space="preserve">
+    <value>Redigera källmappar…</value>
+  </data>
+  <data name="Menu_ManageRecipients" xml:space="preserve">
+    <value>Hantera album…</value>
+  </data>
+  <data name="Menu_OpenTargetFolder" xml:space="preserve">
+    <value>Öppna målmappen</value>
+  </data>
+  <data name="Menu_CloseProject" xml:space="preserve">
+    <value>Stäng projektet</value>
+  </data>
+  <data name="Menu_Quit" xml:space="preserve">
+    <value>Avsluta</value>
+  </data>
+  <data name="Menu_Language" xml:space="preserve">
+    <value>Språk</value>
+  </data>
+  <data name="Menu_Help" xml:space="preserve">
+    <value>Hjälp</value>
+  </data>
+  <data name="Menu_Shortcuts" xml:space="preserve">
+    <value>Kortkommandon</value>
+  </data>
+  <data name="App_Version" xml:space="preserve">
+    <value>Version {version}</value>
+  </data>
+  <data name="Dialog_Ok" xml:space="preserve">
+    <value>OK</value>
+  </data>
+  <data name="Dialog_Cancel" xml:space="preserve">
+    <value>Avbryt</value>
+  </data>
+  <data name="Error_Title" xml:space="preserve">
+    <value>Fel</value>
+  </data>
+  <data name="Error_CannotOpenProject_Title" xml:space="preserve">
+    <value>Projektet kunde inte öppnas</value>
+  </data>
+  <data name="Error_ProjectFileNotFound" xml:space="preserve">
+    <value>Projektfilen finns inte längre.</value>
+  </data>
+  <data name="Error_ProjectFileUnreadable" xml:space="preserve">
+    <value>Projektfilen kunde inte läsas: {detail}</value>
+  </data>
+  <data name="Error_ProjectFileInvalidJson" xml:space="preserve">
+    <value>Filen är inte giltig JSON. Den har inte ändrats.</value>
+  </data>
+  <data name="Error_NotAProjectFile" xml:space="preserve">
+    <value>Filen är ingen PicPicker-projektfil.</value>
+  </data>
+  <data name="Error_UnsupportedVersion" xml:space="preserve">
+    <value>Filen har formatversion {version}, som den här versionen av PicPicker inte känner till. Den har inte ändrats.</value>
+  </data>
+  <data name="Error_ProjectFileInvalid" xml:space="preserve">
+    <value>Projektfilen är ogiltig vid ”{location}”: {detail} Den har inte ändrats.</value>
+  </data>
+  <data name="Error_CannotCreateProject" xml:space="preserve">
+    <value>Projektet kunde inte skapas: {detail}</value>
+  </data>
+  <data name="Error_CannotSaveProject" xml:space="preserve">
+    <value>Projektfilen kunde inte skrivas: {detail}</value>
+  </data>
+  <data name="Error_Unexpected_Title" xml:space="preserve">
+    <value>Något oväntat inträffade</value>
+  </data>
+  <data name="Error_Unexpected_Message" xml:space="preserve">
+    <value>PicPicker stötte på ett problem som det inte var förberett på. Alla beslut är sparade. Om något inte längre fungerar som det ska hjälper det att starta om PicPicker. Detaljerna finns i loggfilen som anges nedan.</value>
+  </data>
+  <data name="Setup_Title_New" xml:space="preserve">
+    <value>Nytt projekt</value>
+  </data>
+  <data name="Setup_Title_Edit" xml:space="preserve">
+    <value>Källmappar</value>
+  </data>
+  <data name="Setup_SourceFolders" xml:space="preserve">
+    <value>Källmappar</value>
+  </data>
+  <data name="Setup_SourceFolders_Hint" xml:space="preserve">
+    <value>Bilderna läses från de här mapparna, inklusive undermappar. Originalen ändras aldrig.</value>
+  </data>
+  <data name="Setup_AddSourceFolders" xml:space="preserve">
+    <value>Lägg till mappar…</value>
+  </data>
+  <data name="Setup_Remove" xml:space="preserve">
+    <value>Ta bort</value>
+  </data>
+  <data name="Setup_MoveUp" xml:space="preserve">
+    <value>Flytta upp</value>
+  </data>
+  <data name="Setup_MoveDown" xml:space="preserve">
+    <value>Flytta ned</value>
+  </data>
+  <data name="Setup_Relocate" xml:space="preserve">
+    <value>Ändra plats…</value>
+  </data>
+  <data name="Setup_FolderMissing" xml:space="preserve">
+    <value>Mappen hittades inte</value>
+  </data>
+  <data name="Setup_TargetFolder" xml:space="preserve">
+    <value>Målmapp</value>
+  </data>
+  <data name="Setup_TargetFolder_Hint" xml:space="preserve">
+    <value>Behållna bilder kopieras till den här mappen. Här sparas också projektfilen.</value>
+  </data>
+  <data name="Setup_TargetFolder_None" xml:space="preserve">
+    <value>Ingen mapp vald ännu</value>
+  </data>
+  <data name="Setup_ChooseTargetFolder" xml:space="preserve">
+    <value>Välj mapp…</value>
+  </data>
+  <data name="Setup_ProjectName" xml:space="preserve">
+    <value>Projektnamn</value>
+  </data>
+  <data name="Setup_Create" xml:space="preserve">
+    <value>Skapa projekt</value>
+  </data>
+  <data name="Setup_Apply" xml:space="preserve">
+    <value>Verkställ</value>
+  </data>
+  <data name="Setup_PickSourceFolders" xml:space="preserve">
+    <value>Välj källmappar</value>
+  </data>
+  <data name="Setup_PickNewLocation" xml:space="preserve">
+    <value>Välj mappens nya plats</value>
+  </data>
+  <data name="Setup_PickTargetFolder" xml:space="preserve">
+    <value>Välj målmapp</value>
+  </data>
+  <data name="Setup_ExistingProject_Title" xml:space="preserve">
+    <value>Den här mappen innehåller redan ett projekt</value>
+  </data>
+  <data name="Setup_ExistingProject_Message" xml:space="preserve">
+    <value>Det befintliga projektet skrivs inte över. Vill du öppna det i stället?</value>
+  </data>
+  <data name="Setup_ExistingProject_Open" xml:space="preserve">
+    <value>Öppna projektet</value>
+  </data>
+  <data name="Setup_Error_NoSourceFolder" xml:space="preserve">
+    <value>Lägg till minst en källmapp.</value>
+  </data>
+  <data name="Setup_Error_NoTargetFolder" xml:space="preserve">
+    <value>Välj en målmapp.</value>
+  </data>
+  <data name="Setup_Error_DuplicateSourceFolder" xml:space="preserve">
+    <value>En källmapp finns med två gånger.</value>
+  </data>
+  <data name="Setup_Error_TargetIsSourceFolder" xml:space="preserve">
+    <value>Målmappen får inte vara en av källmapparna.</value>
+  </data>
+  <data name="Start_Subtitle" xml:space="preserve">
+    <value>Välj snabbt ut de bästa bilderna.</value>
+  </data>
+  <data name="Start_NewProject" xml:space="preserve">
+    <value>Nytt projekt</value>
+  </data>
+  <data name="Start_OpenProject" xml:space="preserve">
+    <value>Öppna projekt…</value>
+  </data>
+  <data name="Start_Recent" xml:space="preserve">
+    <value>Senaste projekt</value>
+  </data>
+  <data name="Start_Continue" xml:space="preserve">
+    <value>Fortsätt</value>
+  </data>
+  <data name="Start_Forget" xml:space="preserve">
+    <value>Ta bort från listan</value>
+  </data>
+  <data name="Start_Missing" xml:space="preserve">
+    <value>Projektfilen hittades inte</value>
+  </data>
+  <data name="Start_Progress" xml:space="preserve">
+    <value>{kept} behållna · {rejected} ratade · {open} obestämda</value>
+  </data>
+  <data name="Review_Mode_All" xml:space="preserve">
+    <value>Alla bilder</value>
+  </data>
+  <data name="Review_Mode_Refine" xml:space="preserve">
+    <value>Förfinar</value>
+  </data>
+  <data name="Review_Mode_Assign" xml:space="preserve">
+    <value>Lägger i album</value>
+  </data>
+  <data name="Decision_Keep" xml:space="preserve">
+    <value>Behållen</value>
+  </data>
+  <data name="Decision_Reject" xml:space="preserve">
+    <value>Ratad</value>
+  </data>
+  <data name="Decision_Open" xml:space="preserve">
+    <value>Obestämd</value>
+  </data>
+  <data name="Review_Keep" xml:space="preserve">
+    <value>Behåll</value>
+  </data>
+  <data name="Review_Reject" xml:space="preserve">
+    <value>Rata</value>
+  </data>
+  <data name="Review_Previous" xml:space="preserve">
+    <value>Tillbaka</value>
+  </data>
+  <data name="Review_Next" xml:space="preserve">
+    <value>Nästa</value>
+  </data>
+  <data name="Review_Refine" xml:space="preserve">
+    <value>Förfina</value>
+  </data>
+  <data name="Review_SaveSelection" xml:space="preserve">
+    <value>Spara urval</value>
+  </data>
+  <data name="Review_Assign" xml:space="preserve">
+    <value>Lägg i album</value>
+  </data>
+  <data name="Review_Finalize" xml:space="preserve">
+    <value>Slutför</value>
+  </data>
+  <data name="Review_ShowAll" xml:space="preserve">
+    <value>Visa alla bilder</value>
+  </data>
+  <data name="Review_AssignHint" xml:space="preserve">
+    <value>En bild kan ligga i flera album. Välj igen för att ta bort den ur albumet; fortsätt med →.</value>
+  </data>
+  <data name="Review_NoAssignment" xml:space="preserve">
+    <value>Inget album</value>
+  </data>
+  <data name="Review_Pending_None" xml:space="preserve">
+    <value>Allt är sparat</value>
+  </data>
+  <data name="Review_Pending_one" xml:space="preserve">
+    <value>{count} osparad ändring</value>
+  </data>
+  <data name="Review_Pending_other" xml:space="preserve">
+    <value>{count} osparade ändringar</value>
+  </data>
+  <data name="Stats_Total" xml:space="preserve">
+    <value>Totalt</value>
+  </data>
+  <data name="Stats_Kept" xml:space="preserve">
+    <value>Behållna</value>
+  </data>
+  <data name="Stats_Rejected" xml:space="preserve">
+    <value>Ratade</value>
+  </data>
+  <data name="Stats_Open" xml:space="preserve">
+    <value>Obestämda</value>
+  </data>
+  <data name="Review_Loading" xml:space="preserve">
+    <value>Läser in…</value>
+  </data>
+  <data name="Review_Broken_Title" xml:space="preserve">
+    <value>Den här bilden kan inte visas</value>
+  </data>
+  <data name="Review_Broken_Hint" xml:space="preserve">
+    <value>Den går ändå att bestämma eller hoppa över.</value>
+  </data>
+  <data name="Review_Empty_Title" xml:space="preserve">
+    <value>Inga bilder hittades</value>
+  </data>
+  <data name="Review_Empty_Hint" xml:space="preserve">
+    <value>Källmapparna innehåller inga bilder som stöds.</value>
+  </data>
+  <data name="Review_UnreadableSources_Title" xml:space="preserve">
+    <value>Vissa källmappar kunde inte läsas</value>
+  </data>
+  <data name="Review_UnreadableSources_Message" xml:space="preserve">
+    <value>De saknas eller går inte att komma åt; övriga mappar har lästs in. Om en mapp har flyttats kan dess nya plats anges under ”Redigera källmappar”.</value>
+  </data>
+  <data name="Recipient_All" xml:space="preserve">
+    <value>Alla</value>
+  </data>
+  <data name="Summary_Title_All" xml:space="preserve">
+    <value>Alla bilder har visats</value>
+  </data>
+  <data name="Summary_Title_Refine" xml:space="preserve">
+    <value>Förfiningsomgången är klar</value>
+  </data>
+  <data name="Summary_Title_Assign" xml:space="preserve">
+    <value>Album</value>
+  </data>
+  <data name="Summary_RefineAgain" xml:space="preserve">
+    <value>Förfina igen</value>
+  </data>
+  <data name="Summary_JumpToOpen" xml:space="preserve">
+    <value>Gå till obestämda bilder</value>
+  </data>
+  <data name="Summary_TargetFolder" xml:space="preserve">
+    <value>Målmapp</value>
+  </data>
+  <data name="Summary_Unassigned" xml:space="preserve">
+    <value>Utan album</value>
+  </data>
+  <data name="Summary_Hint_OpenLeft" xml:space="preserve">
+    <value>Vissa bilder är ännu inte bestämda.</value>
+  </data>
+  <data name="Summary_Hint_Save" xml:space="preserve">
+    <value>Nästa steg: spara urvalet, så att de behållna bilderna kopieras till målmappen.</value>
+  </data>
+  <data name="Summary_Hint_Assign" xml:space="preserve">
+    <value>Urvalet är sparat. Nästa steg: förfina det ytterligare eller lägg bilderna i album.</value>
+  </data>
+  <data name="Summary_Hint_NothingKept" xml:space="preserve">
+    <value>Ingen bild är behållen ännu.</value>
+  </data>
+  <data name="Summary_Hint_Unassigned" xml:space="preserve">
+    <value>Vissa behållna bilder ligger ännu inte i något album, eller så finns det inga album. De hamnar inte i någon mapp.</value>
+  </data>
+  <data name="Summary_Hint_Finalize" xml:space="preserve">
+    <value>Nästa steg: slutför, så att en mapp skapas för varje album.</value>
+  </data>
+  <data name="Summary_Hint_Done" xml:space="preserve">
+    <value>Allt är fördelat och slutfört.</value>
+  </data>
+  <data name="Busy_Scanning" xml:space="preserve">
+    <value>Läser in bilder…</value>
+  </data>
+  <data name="Busy_ImagesFound_one" xml:space="preserve">
+    <value>{count} bild hittades</value>
+  </data>
+  <data name="Busy_ImagesFound_other" xml:space="preserve">
+    <value>{count} bilder hittades</value>
+  </data>
+  <data name="Busy_SavingSelection" xml:space="preserve">
+    <value>Sparar urvalet…</value>
+  </data>
+  <data name="Busy_Finalizing" xml:space="preserve">
+    <value>Slutför…</value>
+  </data>
+  <data name="Busy_Cancel" xml:space="preserve">
+    <value>Avbryt</value>
+  </data>
+  <data name="Status_NothingToSave" xml:space="preserve">
+    <value>Inget att spara: målmappen stämmer med urvalet.</value>
+  </data>
+  <data name="Status_SelectionSaved" xml:space="preserve">
+    <value>Urvalet sparat: {copied} kopierade, {removed} borttagna.</value>
+  </data>
+  <data name="Status_Finalized" xml:space="preserve">
+    <value>Slutfört: {copied} kopierade, {removed} borttagna.</value>
+  </data>
+  <data name="Status_CopyCancelled" xml:space="preserve">
+    <value>Avbrutet. Det som redan har kopierats finns kvar.</value>
+  </data>
+  <data name="Status_CannotOpenFolder" xml:space="preserve">
+    <value>Mappen kunde inte öppnas.</value>
+  </data>
+  <data name="Copy_Failures_Title" xml:space="preserve">
+    <value>Allt kunde inte kopieras</value>
+  </data>
+  <data name="Copy_Failures_Message_one" xml:space="preserve">
+    <value>{count} bild kunde inte behandlas och är fortfarande markerad som osparad.</value>
+  </data>
+  <data name="Copy_Failures_Message_other" xml:space="preserve">
+    <value>{count} bilder kunde inte behandlas och är fortfarande markerade som osparade.</value>
+  </data>
+  <data name="Recipient_All_Folder" xml:space="preserve">
+    <value>alla</value>
+    <comment>Name of the folder for pictures assigned to “All”. Becomes a folder name: lower case, no special characters.</comment>
+  </data>
+  <data name="Finalize_All_Title" xml:space="preserve">
+    <value>Bilder för ”Alla”</value>
+  </data>
+  <data name="Finalize_All_Message_one" xml:space="preserve">
+    <value>{count} bild är markerad för ”Alla”. Vart ska den kopieras?</value>
+  </data>
+  <data name="Finalize_All_Message_other" xml:space="preserve">
+    <value>{count} bilder är markerade för ”Alla”. Vart ska de kopieras?</value>
+  </data>
+  <data name="Finalize_All_EveryFolder" xml:space="preserve">
+    <value>Till varje albums mapp</value>
+  </data>
+  <data name="Finalize_All_OwnFolder" xml:space="preserve">
+    <value>Till en egen mapp ”{folder}”</value>
+  </data>
+  <data name="Review_Viewing_Recipient" xml:space="preserve">
+    <value>Bilder för {name}</value>
+  </data>
+  <data name="Review_Viewing_Unassigned" xml:space="preserve">
+    <value>Bilder utan album</value>
+  </data>
+  <data name="Summary_ViewHint" xml:space="preserve">
+    <value>Klicka på ett album för att gå igenom dess bilder innan du slutför.</value>
+  </data>
+  <data name="Summary_ViewAllKept" xml:space="preserve">
+    <value>Alla behållna bilder</value>
+  </data>
+  <data name="Review_Mode_Preview" xml:space="preserve">
+    <value>Förhandsvisning – inget projekt ännu</value>
+  </data>
+  <data name="Setup_Hint_FromPreview" xml:space="preserve">
+    <value>För att behålla, rata och lägga bilder i album behövs ett projekt. Välj en målmapp och ett namn; dina bilder ligger kvar där de är.</value>
+  </data>
+  <data name="Finalize_Unassigned_Title" xml:space="preserve">
+    <value>Bilder utan album</value>
+  </data>
+  <data name="Finalize_Unassigned_Message_one" xml:space="preserve">
+    <value>{count} behållen bild ligger inte i något album och hamnar inte i någon mapp. Slutföra ändå?</value>
+  </data>
+  <data name="Finalize_Unassigned_Message_other" xml:space="preserve">
+    <value>{count} behållna bilder ligger inte i något album och hamnar inte i någon mapp. Slutföra ändå?</value>
+  </data>
+  <data name="Leave_Pending_Title" xml:space="preserve">
+    <value>Urvalet är inte sparat ännu</value>
+  </data>
+  <data name="Leave_Pending_Message_one" xml:space="preserve">
+    <value>{count} ändring har ännu inte förts över till målmappen. Den finns kvar noterad i projektet.</value>
+  </data>
+  <data name="Leave_Pending_Message_other" xml:space="preserve">
+    <value>{count} ändringar har ännu inte förts över till målmappen. De finns kvar noterade i projektet.</value>
+  </data>
+  <data name="Leave_Pending_Leave" xml:space="preserve">
+    <value>Fortsätt utan att spara</value>
+  </data>
+  <data name="Leave_Busy_Title" xml:space="preserve">
+    <value>Kopieringen pågår fortfarande</value>
+  </data>
+  <data name="Leave_Busy_Message" xml:space="preserve">
+    <value>Vänta tills den är klar, eller avbryta? Redan kopierade bilder finns kvar.</value>
+  </data>
+  <data name="Leave_Busy_Wait" xml:space="preserve">
+    <value>Vänta</value>
+  </data>
+  <data name="Leave_Busy_Stop" xml:space="preserve">
+    <value>Avbryt kopieringen</value>
+  </data>
+  <data name="Recipients_Title" xml:space="preserve">
+    <value>Album</value>
+  </data>
+  <data name="Recipients_Intro" xml:space="preserve">
+    <value>Varje album får en egen mapp när du slutför. ”Alla” finns alltid.</value>
+  </data>
+  <data name="Recipients_None" xml:space="preserve">
+    <value>Inga album ännu</value>
+  </data>
+  <data name="Recipients_Name" xml:space="preserve">
+    <value>Namn</value>
+  </data>
+  <data name="Recipients_Icon" xml:space="preserve">
+    <value>Ikon</value>
+  </data>
+  <data name="Recipients_Add" xml:space="preserve">
+    <value>Lägg till</value>
+  </data>
+  <data name="Recipients_Save" xml:space="preserve">
+    <value>Spara</value>
+  </data>
+  <data name="Recipients_Edit" xml:space="preserve">
+    <value>Redigera</value>
+  </data>
+  <data name="Recipients_Delete" xml:space="preserve">
+    <value>Ta bort</value>
+  </data>
+  <data name="Recipients_CancelEdit" xml:space="preserve">
+    <value>Avbryt</value>
+  </data>
+  <data name="Recipients_Close" xml:space="preserve">
+    <value>Klar</value>
+  </data>
+  <data name="Recipients_Delete_Title" xml:space="preserve">
+    <value>Ta bort album</value>
+  </data>
+  <data name="Recipients_Delete_Message" xml:space="preserve">
+    <value>Ta bort albumet ”{name}”? Dess bilder ligger då inte längre i det albumet.</value>
+  </data>
+  <data name="Recipients_Delete_Confirm" xml:space="preserve">
+    <value>Ta bort</value>
+  </data>
+  <data name="Recipients_Error_Empty" xml:space="preserve">
+    <value>Ange ett namn.</value>
+  </data>
+  <data name="Recipients_Error_TooLong" xml:space="preserve">
+    <value>Namnet får ha högst {max} tecken.</value>
+  </data>
+  <data name="Recipients_Error_InvalidCharacter" xml:space="preserve">
+    <value>Namnet får inte innehålla något av de här tecknen: / \ : * ? " &lt; &gt; |</value>
+  </data>
+  <data name="Recipients_Error_InvalidStartOrEnd" xml:space="preserve">
+    <value>Namnet får inte börja eller sluta med en punkt eller ett blanksteg.</value>
+  </data>
+  <data name="Recipients_Error_ReservedDeviceName" xml:space="preserve">
+    <value>Det här namnet är reserverat av Windows och kan inte användas som mappnamn.</value>
+  </data>
+  <data name="Recipients_Error_ReservedForAll" xml:space="preserve">
+    <value>Det här namnet är reserverat för ”Alla”.</value>
+  </data>
+  <data name="Recipients_Error_Duplicate" xml:space="preserve">
+    <value>Det finns redan ett album med det här namnet.</value>
+  </data>
+  <data name="Help_Title" xml:space="preserve">
+    <value>Kortkommandon</value>
+  </data>
+  <data name="Help_Close" xml:space="preserve">
+    <value>Stäng</value>
+  </data>
+  <data name="Help_Keep" xml:space="preserve">
+    <value>Behåll (tummen upp)</value>
+  </data>
+  <data name="Help_Reject" xml:space="preserve">
+    <value>Rata (tummen ned)</value>
+  </data>
+  <data name="Help_Next" xml:space="preserve">
+    <value>Nästa bild, utan att bestämma</value>
+  </data>
+  <data name="Help_Previous" xml:space="preserve">
+    <value>Föregående bild</value>
+  </data>
+  <data name="Help_Refine" xml:space="preserve">
+    <value>Förfina urvalet, på/av</value>
+  </data>
+  <data name="Help_Save" xml:space="preserve">
+    <value>Spara urval</value>
+  </data>
+  <data name="Help_AssignNumber" xml:space="preserve">
+    <value>Album: lägg bilden i ett album eller ta bort den</value>
+  </data>
+  <data name="Help_AssignAll" xml:space="preserve">
+    <value>Album: ”Alla”</value>
+  </data>
+  <data name="Help_ClearAssignment" xml:space="preserve">
+    <value>Album: ta bort bilden ur alla album</value>
+  </data>
+  <data name="Help_Undo" xml:space="preserve">
+    <value>Ångra det senaste beslutet eller albumvalet</value>
+  </data>
+  <data name="Help_NewProject" xml:space="preserve">
+    <value>Nytt projekt</value>
+  </data>
+  <data name="Help_OpenProject" xml:space="preserve">
+    <value>Öppna projekt</value>
+  </data>
+  <data name="Help_CloseProject" xml:space="preserve">
+    <value>Stäng projektet</value>
+  </data>
+  <data name="Help_FullScreen" xml:space="preserve">
+    <value>Helskärm, på/av</value>
+  </data>
+  <data name="Help_Shortcuts" xml:space="preserve">
+    <value>Visa den här översikten</value>
+  </data>
+  <data name="Help_Quit" xml:space="preserve">
+    <value>Avsluta (Esc lämnar först helskärmen eller stänger det som ligger överst)</value>
+  </data>
+  <data name="Key_Space" xml:space="preserve">
+    <value>Blanksteg</value>
+  </data>
+  <data name="Key_Backspace" xml:space="preserve">
+    <value>Backsteg</value>
+  </data>
+  <data name="Key_Control" xml:space="preserve">
+    <value>Ctrl</value>
+  </data>
+  <data name="Key_Or" xml:space="preserve">
+    <value>eller</value>
+  </data>
+  <data name="Step_Overview" xml:space="preserve">
+    <value>Översikt</value>
+  </data>
+  <data name="Step_Select" xml:space="preserve">
+    <value>1 · Välj</value>
+  </data>
+  <data name="Step_Refine" xml:space="preserve">
+    <value>2 · Förfina</value>
+  </data>
+  <data name="Step_Assign" xml:space="preserve">
+    <value>3 · Lägg i album</value>
+  </data>
+  <data name="Step_KeptCount" xml:space="preserve">
+    <value>{count} behållna</value>
+  </data>
+  <data name="Overview_Select" xml:space="preserve">
+    <value>Urval</value>
+  </data>
+  <data name="Overview_Decided" xml:space="preserve">
+    <value>{decided} av {total} bilder är bestämda</value>
+  </data>
+  <data name="Overview_Assigned" xml:space="preserve">
+    <value>{assigned} av {kept} behållna bilder ligger i ett album</value>
+  </data>
+  <data name="Overview_RefineHint" xml:space="preserve">
+    <value>Gå igenom de behållna bilderna en gång till och ta bort de svagare.</value>
+  </data>
+  <data name="Overview_Assign" xml:space="preserve">
+    <value>Lägg i album</value>
+  </data>
+</root>

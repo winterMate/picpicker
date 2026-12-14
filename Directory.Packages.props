@@ -1,0 +1,37 @@
+<Project>
+  <PropertyGroup>
+    <ManagePackageVersionsCentrally>true</ManagePackageVersionsCentrally>
+  </PropertyGroup>
+  <ItemGroup>
+    <!-- UI framework -->
+    <PackageVersion Include="Avalonia" Version="12.2.1" />
+    <PackageVersion Include="Avalonia.Desktop" Version="12.2.1" />
+    <PackageVersion Include="Avalonia.Themes.Fluent" Version="12.2.1" />
+    <PackageVersion Include="Avalonia.Fonts.Inter" Version="12.2.1" />
+    <PackageVersion Include="Avalonia.Headless" Version="12.2.1" />
+    <!-- MVVM helpers (observable properties, commands) -->
+    <PackageVersion Include="CommunityToolkit.Mvvm" Version="8.4.2" />
+    <!-- Decoding of HEIC/HEIF and TIFF for display.
+         Pinned to the last 14.x release: from 15.0 on the package no longer contains
+         the native library for Intel Macs (osx-x64), which PicPicker supports. -->
+    <PackageVersion Include="Magick.NET-Q8-AnyCPU" Version="14.17.2" />
+    <!-- Validation of the project file against its JSON schema.
+         Pinned to the last release under the plain MIT license; from 9.0 on the binary
+         packages come with an additional maintenance-fee agreement that must be accepted. -->
+    <PackageVersion Include="JsonSchema.Net" Version="8.0.5" />
+    <!-- Tests -->
+    <PackageVersion Include="xunit.v3" Version="4.0.4" />
+    <!-- Architecture rules as tests (tests/.../Architecture). -->
+    <PackageVersion Include="TngTech.ArchUnitNET.xUnitV3" Version="0.13.5" />
+    <!-- Code coverage for "dotnet test -coverage", see scripts/coverage.sh. -->
+    <PackageVersion Include="Microsoft.Testing.Extensions.CodeCoverage" Version="18.12.0" />
+  </ItemGroup>
+  <ItemGroup>
+    <!-- Analyzers for every project; they only take part in the build and are not shipped.
+         Which of their rules apply is set in .editorconfig. -->
+    <!-- async/await mistakes: async void, blocking waits, tasks nobody observes. -->
+    <GlobalPackageReference Include="Microsoft.VisualStudio.Threading.Analyzers" Version="18.13.4" />
+    <!-- Forbids the APIs listed in src/BannedSymbols.txt. -->
+    <GlobalPackageReference Include="Microsoft.CodeAnalysis.BannedApiAnalyzers" Version="5.6.0" />
+  </ItemGroup>
+</Project>

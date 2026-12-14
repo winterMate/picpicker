@@ -1,0 +1,67 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <RootNamespace>PicPicker.App</RootNamespace>
+    <AssemblyName>PicPicker</AssemblyName>
+    <ApplicationManifest>app.manifest</ApplicationManifest>
+    <!-- Built by scripts/make-icons.sh. -->
+    <ApplicationIcon>Assets\picpicker.ico</ApplicationIcon>
+    <AvaloniaUseCompiledBindingsByDefault>true</AvaloniaUseCompiledBindingsByDefault>
+    <!-- Every language found as Localization/Strings.<code>.resx is built and shipped. -->
+    <SatelliteResourceLanguages></SatelliteResourceLanguages>
+  </PropertyGroup>
+  <ItemGroup>
+    <PackageReference Include="Avalonia" />
+    <PackageReference Include="Avalonia.Desktop" />
+    <PackageReference Include="Avalonia.Themes.Fluent" />
+    <PackageReference Include="Avalonia.Fonts.Inter" />
+    <PackageReference Include="CommunityToolkit.Mvvm" />
+    <PackageReference Include="Magick.NET-Q8-AnyCPU" />
+  </ItemGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\PicPicker.Core\PicPicker.Core.csproj" />
+  </ItemGroup>
+  <ItemGroup>
+    <!-- The schema is shipped next to the application as documentation of the project file format. -->
+    <Content Include="..\..\schema\picpicker-project.schema.json" Link="schema\picpicker-project.schema.json" CopyToOutputDirectory="PreserveNewest" />
+  </ItemGroup>
+  <ItemGroup>
+    <!-- The license of PicPicker and the notices about the software of others it contains are
+         shipped in the folder "licenses" next to the application. -->
+    <Content Include="..\..\LICENSE" Link="licenses\LICENSE.txt" CopyToOutputDirectory="PreserveNewest" />
+    <Content Include="..\..\THIRD-PARTY-NOTICES.md" Link="licenses\THIRD-PARTY-NOTICES.md" CopyToOutputDirectory="PreserveNewest" />
+  </ItemGroup>
+  <!-- Adds to a published package the license and notice files that the NuGet packages and the
+       .NET runtime inside it come with, as licenses/<package>/<file>. The packages are taken
+       from what is actually published, so a new or updated dependency needs no change here. -->
+  <Target Name="AddLicensesOfPackages" BeforeTargets="ComputeResolvedFilesToPublishList" DependsOnTargets="ResolvePackageAssets;ResolveFrameworkReferences">
+    <ItemGroup>
+      <_ShippedPackageFile Include="@(RuntimeCopyLocalItems);@(NativeCopyLocalItems);@(ResourceCopyLocalItems)" />
+      <_ShippedPackageFolder Include="$(NuGetPackageRoot)$([System.String]::Copy('%(_ShippedPackageFile.NuGetPackageId)').ToLowerInvariant())/%(_ShippedPackageFile.NuGetPackageVersion)" Package="%(_ShippedPackageFile.NuGetPackageId)" Condition="'%(_ShippedPackageFile.NuGetPackageId)' != ''" />
+      <_ShippedPackageFolder Include="%(ResolvedRuntimePack.PackageDirectory)" Package="%(ResolvedRuntimePack.NuGetPackageId)" Condition="'%(ResolvedRuntimePack.FrameworkName)' == 'Microsoft.NETCore.App'" />
+    </ItemGroup>
+    <RemoveDuplicates Inputs="@(_ShippedPackageFolder)">
+      <Output TaskParameter="Filtered" ItemName="_ShippedPackage" />
+    </RemoveDuplicates>
+    <ItemGroup>
+      <_PackageLicenseFile Include="%(_ShippedPackage.Identity)/LICENSE*;%(_ShippedPackage.Identity)/License*;%(_ShippedPackage.Identity)/NOTICE*;%(_ShippedPackage.Identity)/Notice*;%(_ShippedPackage.Identity)/THIRD-PARTY-NOTICES*;%(_ShippedPackage.Identity)/ThirdPartyNotices*;%(_ShippedPackage.Identity)/Copyright*" Package="%(_ShippedPackage.Package)" />
+    </ItemGroup>
+    <RemoveDuplicates Inputs="@(_PackageLicenseFile)">
+      <Output TaskParameter="Filtered" ItemName="_DistinctPackageLicenseFile" />
+    </RemoveDuplicates>
+    <ItemGroup>
+      <_PackageLicenseToPublish Include="@(_DistinctPackageLicenseFile)" RelativePath="licenses/%(_DistinctPackageLicenseFile.Package)/%(_DistinctPackageLicenseFile.Filename)%(_DistinctPackageLicenseFile.Extension)" />
+      <ResolvedFileToPublish Include="@(_PackageLicenseToPublish)" CopyToPublishDirectory="PreserveNewest" />
+    </ItemGroup>
+  </Target>
+  <ItemGroup>
+    <AvaloniaResource Include="Assets\picpicker.ico" />
+  </ItemGroup>
+  <ItemGroup>
+    <InternalsVisibleTo Include="PicPicker.Tests" />
+  </ItemGroup>
+  <ItemGroup>
+    <!-- The APIs that must not be used, each with what to use instead. -->
+    <AdditionalFiles Include="..\BannedSymbols.txt" />
+  </ItemGroup>
+</Project>

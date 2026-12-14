@@ -1,0 +1,132 @@
+<Application xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:vm="using:PicPicker.App.ViewModels"
+             xmlns:views="using:PicPicker.App.Views"
+             x:Class="PicPicker.App.App"
+             x:ClassModifier="internal"
+             Name="PicPicker"
+             RequestedThemeVariant="Dark">
+
+  <Application.DataTemplates>
+    <DataTemplate DataType="vm:StartViewModel">
+      <views:StartView />
+    </DataTemplate>
+    <DataTemplate DataType="vm:ProjectSetupViewModel">
+      <views:ProjectSetupView />
+    </DataTemplate>
+    <DataTemplate DataType="vm:ReviewViewModel">
+      <views:ReviewView />
+    </DataTemplate>
+    <DataTemplate DataType="vm:RecipientsViewModel">
+      <views:RecipientsView />
+    </DataTemplate>
+    <DataTemplate DataType="vm:DialogViewModel">
+      <views:DialogView />
+    </DataTemplate>
+    <DataTemplate DataType="vm:BusyViewModel">
+      <views:BusyView />
+    </DataTemplate>
+  </Application.DataTemplates>
+
+  <Application.Resources>
+    <!-- Keep is green, reject is red, everywhere. Never the only cue: icons and labels say the same. -->
+    <SolidColorBrush x:Key="KeepBrush" Color="#2FA866" />
+    <SolidColorBrush x:Key="KeepHoverBrush" Color="#38BD75" />
+    <SolidColorBrush x:Key="KeepFlashBrush" Color="#552FA866" />
+    <SolidColorBrush x:Key="RejectBrush" Color="#D9534F" />
+    <SolidColorBrush x:Key="RejectHoverBrush" Color="#E5625E" />
+    <SolidColorBrush x:Key="RejectFlashBrush" Color="#55D9534F" />
+    <SolidColorBrush x:Key="AccentBrush" Color="#4C8DF6" />
+    <SolidColorBrush x:Key="AccentHoverBrush" Color="#6AA1F8" />
+    <SolidColorBrush x:Key="SurfaceBrush" Color="#17181A" />
+    <SolidColorBrush x:Key="BarBrush" Color="#222326" />
+    <SolidColorBrush x:Key="CardBrush" Color="#2B2D31" />
+    <SolidColorBrush x:Key="CardBorderBrush" Color="#3C3F45" />
+    <SolidColorBrush x:Key="DimTextBrush" Color="#A0A5AD" />
+    <SolidColorBrush x:Key="BackdropBrush" Color="#C0000000" />
+
+    <!-- Thumb icons: Material Design Icons (Apache License 2.0). -->
+    <StreamGeometry x:Key="ThumbUpIcon">M23,10C23,8.89 22.1,8 21,8H14.68L15.64,3.43C15.66,3.33 15.67,3.22 15.67,3.11C15.67,2.7 15.5,2.32 15.23,2.05L14.17,1L7.59,7.58C7.22,7.95 7,8.45 7,9V19A2,2 0 0,0 9,21H18C18.83,21 19.54,20.5 19.84,19.78L22.86,12.73C22.95,12.5 23,12.26 23,12V10M1,21H5V9H1V21Z</StreamGeometry>
+    <StreamGeometry x:Key="ThumbDownIcon">M19,15H23V3H19M15,3H6C5.17,3 4.46,3.5 4.16,4.22L1.14,11.27C1.05,11.5 1,11.74 1,12V14A2,2 0 0,0 3,16H9.31L8.36,20.57C8.34,20.67 8.33,20.77 8.33,20.88C8.33,21.3 8.5,21.67 8.77,21.94L9.83,23L16.41,16.41C16.78,16.05 17,15.55 17,15V5C17,3.89 16.1,3 15,3Z</StreamGeometry>
+  </Application.Resources>
+
+  <Application.Styles>
+    <FluentTheme />
+
+    <Style Selector="TextBlock.h1">
+      <Setter Property="FontSize" Value="26" />
+      <Setter Property="FontWeight" Value="SemiBold" />
+    </Style>
+    <Style Selector="TextBlock.h2">
+      <Setter Property="FontSize" Value="17" />
+      <Setter Property="FontWeight" Value="SemiBold" />
+    </Style>
+    <Style Selector="TextBlock.dim">
+      <Setter Property="Foreground" Value="{StaticResource DimTextBrush}" />
+      <Setter Property="FontSize" Value="12" />
+    </Style>
+    <Style Selector="TextBlock.error">
+      <Setter Property="Foreground" Value="{StaticResource RejectHoverBrush}" />
+      <Setter Property="TextWrapping" Value="Wrap" />
+    </Style>
+
+    <!-- A key cap next to a label, so that every shortcut can be read off its button. -->
+    <Style Selector="Border.key">
+      <Setter Property="Background" Value="#33FFFFFF" />
+      <Setter Property="CornerRadius" Value="4" />
+      <Setter Property="Padding" Value="6,1" />
+      <Setter Property="VerticalAlignment" Value="Center" />
+    </Style>
+    <Style Selector="Border.key > TextBlock">
+      <Setter Property="FontSize" Value="12" />
+      <Setter Property="FontWeight" Value="SemiBold" />
+    </Style>
+
+    <Style Selector="Border.card">
+      <Setter Property="Background" Value="{StaticResource CardBrush}" />
+      <Setter Property="BorderBrush" Value="{StaticResource CardBorderBrush}" />
+      <Setter Property="BorderThickness" Value="1" />
+      <Setter Property="CornerRadius" Value="10" />
+      <Setter Property="Padding" Value="28" />
+    </Style>
+    <Style Selector="Border.bar">
+      <Setter Property="Background" Value="{StaticResource BarBrush}" />
+      <Setter Property="Padding" Value="16,10" />
+    </Style>
+
+    <Style Selector="Button">
+      <Setter Property="Padding" Value="14,8" />
+      <Setter Property="CornerRadius" Value="6" />
+    </Style>
+
+    <Style Selector="Button.primary /template/ ContentPresenter#PART_ContentPresenter">
+      <Setter Property="Background" Value="{StaticResource AccentBrush}" />
+      <Setter Property="Foreground" Value="White" />
+    </Style>
+    <Style Selector="Button.primary:pointerover /template/ ContentPresenter#PART_ContentPresenter">
+      <Setter Property="Background" Value="{StaticResource AccentHoverBrush}" />
+      <Setter Property="Foreground" Value="White" />
+    </Style>
+
+    <Style Selector="Button.keep /template/ ContentPresenter#PART_ContentPresenter">
+      <Setter Property="Background" Value="{StaticResource KeepBrush}" />
+      <Setter Property="Foreground" Value="White" />
+    </Style>
+    <Style Selector="Button.keep:pointerover /template/ ContentPresenter#PART_ContentPresenter">
+      <Setter Property="Background" Value="{StaticResource KeepHoverBrush}" />
+      <Setter Property="Foreground" Value="White" />
+    </Style>
+    <Style Selector="Button.reject /template/ ContentPresenter#PART_ContentPresenter">
+      <Setter Property="Background" Value="{StaticResource RejectBrush}" />
+      <Setter Property="Foreground" Value="White" />
+    </Style>
+    <Style Selector="Button.reject:pointerover /template/ ContentPresenter#PART_ContentPresenter">
+      <Setter Property="Background" Value="{StaticResource RejectHoverBrush}" />
+      <Setter Property="Foreground" Value="White" />
+    </Style>
+    <Style Selector="Button.keep:disabled /template/ ContentPresenter#PART_ContentPresenter, Button.reject:disabled /template/ ContentPresenter#PART_ContentPresenter">
+      <Setter Property="Background" Value="#3A3C40" />
+      <Setter Property="Foreground" Value="#80FFFFFF" />
+    </Style>
+  </Application.Styles>
+</Application>

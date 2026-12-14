@@ -1,0 +1,8 @@
+P:System.DateTime.Now;Time comes from the TimeProvider passed in, so that tests can set it.
+P:System.DateTime.UtcNow;Time comes from the TimeProvider passed in, so that tests can set it.
+P:System.DateTime.Today;Time comes from the TimeProvider passed in, so that tests can set it.
+P:System.DateTimeOffset.Now;Time comes from the TimeProvider passed in, so that tests can set it.
+P:System.DateTimeOffset.UtcNow;Time comes from the TimeProvider passed in, so that tests can set it.
+M:System.Threading.Thread.Sleep(System.Int32);Blocks the thread; await Task.Delay instead.
+M:System.Threading.Thread.Sleep(System.TimeSpan);Blocks the thread; await Task.Delay instead.
+M:System.Environment.Exit(System.Int32);Skips saving the project; close the window instead.

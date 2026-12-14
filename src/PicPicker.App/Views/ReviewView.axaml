@@ -1,0 +1,462 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:vm="using:PicPicker.App.ViewModels"
+             xmlns:l="using:PicPicker.App.Localization"
+             x:Class="PicPicker.App.Views.ReviewView"
+             x:ClassModifier="internal"
+             x:DataType="vm:ReviewViewModel">
+  <UserControl.Styles>
+    <!-- Buttons never take the keyboard focus here, so that Space and the arrow keys always mean the same. -->
+    <Style Selector="Button">
+      <Setter Property="Focusable" Value="False" />
+    </Style>
+
+    <Style Selector="Border.mode">
+      <Setter Property="Background" Value="#3A3C40" />
+      <Setter Property="CornerRadius" Value="6" />
+      <Setter Property="Padding" Value="12,6" />
+      <Setter Property="VerticalAlignment" Value="Center" />
+    </Style>
+    <Style Selector="Border.mode.special">
+      <Setter Property="Background" Value="{StaticResource AccentBrush}" />
+    </Style>
+
+    <!-- The frame around the picture shows its decision at a glance. -->
+    <Style Selector="Border.frame">
+      <Setter Property="BorderThickness" Value="5" />
+      <Setter Property="BorderBrush" Value="Transparent" />
+      <Setter Property="CornerRadius" Value="4" />
+    </Style>
+    <Style Selector="Border.frame.kept">
+      <Setter Property="BorderBrush" Value="{StaticResource KeepBrush}" />
+    </Style>
+    <Style Selector="Border.frame.rejected">
+      <Setter Property="BorderBrush" Value="{StaticResource RejectBrush}" />
+    </Style>
+    <Style Selector="Image.rejected">
+      <Setter Property="Opacity" Value="0.35" />
+    </Style>
+
+    <Style Selector="Border.tag">
+      <Setter Property="CornerRadius" Value="6" />
+      <Setter Property="Padding" Value="12,6" />
+      <Setter Property="Margin" Value="28" />
+      <Setter Property="VerticalAlignment" Value="Top" />
+    </Style>
+
+    <!-- A line of the overview that can be clicked. -->
+    <Style Selector="Button.row">
+      <Setter Property="HorizontalAlignment" Value="Stretch" />
+      <Setter Property="HorizontalContentAlignment" Value="Stretch" />
+      <Setter Property="Background" Value="Transparent" />
+      <Setter Property="Padding" Value="0,4" />
+    </Style>
+    <!-- A line without pictures is not clickable, but should not look like a greyed-out button. -->
+    <Style Selector="Button.row:disabled /template/ ContentPresenter#PART_ContentPresenter">
+      <Setter Property="Background" Value="Transparent" />
+    </Style>
+
+    <Style Selector="Button.decision">
+      <Setter Property="MinWidth" Value="180" />
+      <Setter Property="Height" Value="64" />
+      <Setter Property="FontSize" Value="20" />
+      <Setter Property="FontWeight" Value="SemiBold" />
+      <Setter Property="HorizontalContentAlignment" Value="Center" />
+    </Style>
+    <Style Selector="Button.step">
+      <Setter Property="Height" Value="64" />
+      <Setter Property="HorizontalContentAlignment" Value="Center" />
+    </Style>
+    <Style Selector="TextBlock.pending">
+      <Setter Property="Foreground" Value="#F2C94C" />
+      <Setter Property="FontWeight" Value="SemiBold" />
+    </Style>
+
+    <Style Selector="Button.recipient">
+      <Setter Property="MinWidth" Value="104" />
+      <Setter Property="Padding" Value="12,8" />
+      <Setter Property="Margin" Value="4" />
+      <Setter Property="BorderThickness" Value="3" />
+      <Setter Property="BorderBrush" Value="Transparent" />
+    </Style>
+    <Style Selector="Button.recipient.assigned">
+      <Setter Property="BorderBrush" Value="{StaticResource AccentBrush}" />
+    </Style>
+
+    <Style Selector="TextBlock.count">
+      <Setter Property="FontSize" Value="16" />
+      <Setter Property="FontWeight" Value="SemiBold" />
+      <Setter Property="HorizontalAlignment" Value="Center" />
+    </Style>
+    <!-- A step of the way through a project. The one shown is framed. -->
+    <Style Selector="Button.tab">
+      <Setter Property="HorizontalAlignment" Value="Stretch" />
+      <Setter Property="VerticalAlignment" Value="Stretch" />
+      <Setter Property="HorizontalContentAlignment" Value="Stretch" />
+      <Setter Property="VerticalContentAlignment" Value="Center" />
+      <Setter Property="Background" Value="Transparent" />
+      <Setter Property="BorderThickness" Value="2" />
+      <Setter Property="BorderBrush" Value="{StaticResource CardBorderBrush}" />
+      <Setter Property="Padding" Value="12,7" />
+    </Style>
+    <Style Selector="Button.tab.active /template/ ContentPresenter#PART_ContentPresenter">
+      <Setter Property="Background" Value="{StaticResource CardBrush}" />
+      <Setter Property="BorderBrush" Value="{StaticResource AccentBrush}" />
+    </Style>
+    <Style Selector="Button.tab ProgressBar">
+      <Setter Property="Minimum" Value="0" />
+      <Setter Property="Maximum" Value="1" />
+      <Setter Property="Height" Value="4" />
+      <Setter Property="MinHeight" Value="4" />
+      <Setter Property="MinWidth" Value="0" />
+    </Style>
+    <Style Selector="TextBlock.chevron">
+      <Setter Property="Text" Value="›" />
+      <Setter Property="FontSize" Value="20" />
+      <Setter Property="Foreground" Value="{StaticResource DimTextBrush}" />
+      <Setter Property="Margin" Value="8,0" />
+      <Setter Property="VerticalAlignment" Value="Center" />
+    </Style>
+
+    <!-- A part of the overview, set apart from the one above by a line. -->
+    <Style Selector="Border.section">
+      <Setter Property="BorderBrush" Value="{StaticResource CardBorderBrush}" />
+      <Setter Property="BorderThickness" Value="0,1,0,0" />
+      <Setter Property="Padding" Value="0,14,0,0" />
+    </Style>
+  </UserControl.Styles>
+
+  <Panel>
+    <Grid RowDefinitions="Auto,Auto,*,Auto,Auto" Background="{StaticResource SurfaceBrush}">
+
+      <!-- The steps: overview, selecting, refining, assigning names. Saving is always at hand. -->
+      <Border Grid.Row="0" Classes="bar" Padding="16,10,16,4">
+        <Grid ColumnDefinitions="Auto,*,Auto,*,Auto,*,Auto">
+          <Button Classes="tab" Classes.active="{Binding IsOverviewStepActive}" Margin="0,0,12,0"
+                  Command="{Binding ShowOverviewCommand}">
+            <TextBlock Text="{l:T Step_Overview}" FontWeight="SemiBold" />
+          </Button>
+
+          <Button Grid.Column="1" Classes="tab" Classes.active="{Binding IsSelectStepActive}"
+                  Command="{Binding ShowSelectionCommand}">
+            <StackPanel Spacing="5">
+              <Grid ColumnDefinitions="*,Auto">
+                <TextBlock Text="{l:T Step_Select}" FontWeight="SemiBold" />
+                <TextBlock Grid.Column="1" Classes="dim" Text="{Binding SelectStepText}" VerticalAlignment="Center" />
+              </Grid>
+              <ProgressBar Value="{Binding SelectProgress}" />
+            </StackPanel>
+          </Button>
+          <TextBlock Grid.Column="2" Classes="chevron" />
+
+          <Button Grid.Column="3" Classes="tab" Classes.active="{Binding IsRefineStepActive}"
+                  IsEnabled="{Binding CanStartLaterSteps}" Command="{Binding ShowRefiningCommand}">
+            <StackPanel Spacing="5">
+              <Grid ColumnDefinitions="Auto,*,Auto">
+                <TextBlock Text="{l:T Step_Refine}" FontWeight="SemiBold" />
+                <Border Grid.Column="1" Classes="key" HorizontalAlignment="Left" Margin="8,0"><TextBlock Text="V" /></Border>
+                <TextBlock Grid.Column="2" Classes="dim" Text="{Binding RefineStepText}" VerticalAlignment="Center" />
+              </Grid>
+              <ProgressBar Value="{Binding RefineProgress}" />
+            </StackPanel>
+          </Button>
+          <TextBlock Grid.Column="4" Classes="chevron" />
+
+          <Button Grid.Column="5" Classes="tab" Classes.active="{Binding IsAssignStepActive}"
+                  IsEnabled="{Binding CanStartLaterSteps}" Command="{Binding ShowAssigningCommand}">
+            <StackPanel Spacing="5">
+              <Grid ColumnDefinitions="*,Auto">
+                <TextBlock Text="{l:T Step_Assign}" FontWeight="SemiBold" />
+                <TextBlock Grid.Column="1" Classes="dim" Text="{Binding AssignStepText}" VerticalAlignment="Center" />
+              </Grid>
+              <ProgressBar Value="{Binding AssignProgress}" />
+            </StackPanel>
+          </Button>
+
+          <!-- The number of unsaved changes sits on the button that saves them. -->
+          <Button Grid.Column="6" Margin="12,0,0,0" VerticalAlignment="Stretch" Command="{Binding SaveSelectionCommand}">
+            <StackPanel Spacing="2" VerticalAlignment="Center">
+              <StackPanel Orientation="Horizontal" Spacing="8" HorizontalAlignment="Center">
+                <TextBlock Text="{l:T Review_SaveSelection}" VerticalAlignment="Center" />
+                <Border Classes="key"><TextBlock Text="S" /></Border>
+              </StackPanel>
+              <TextBlock Classes="dim" Classes.pending="{Binding HasPendingChanges}" Text="{Binding PendingText}" HorizontalAlignment="Center" />
+            </StackPanel>
+          </Button>
+        </Grid>
+      </Border>
+
+      <!-- Where am I: picture, position, progress -->
+      <Border Grid.Row="1" Classes="bar" Padding="16,6,16,10">
+        <Grid ColumnDefinitions="Auto,*,Auto" MinHeight="40">
+          <!-- Says what the steps do not: that this is the preview, or whose pictures are shown. -->
+          <Border Classes="mode special" Margin="0,0,16,0" IsVisible="{Binding IsModeBadgeVisible}">
+            <TextBlock Text="{Binding ModeText}" FontWeight="SemiBold" />
+          </Border>
+
+          <StackPanel Grid.Column="1" VerticalAlignment="Center" IsVisible="{Binding IsImageShown}">
+            <TextBlock Text="{Binding FileName}" FontSize="15" FontWeight="SemiBold" TextTrimming="CharacterEllipsis" />
+            <TextBlock Classes="dim" Text="{Binding SourcePath}" TextTrimming="PathSegmentEllipsis" />
+          </StackPanel>
+
+          <StackPanel Grid.Column="2" Orientation="Horizontal" Spacing="22" Margin="16,0,0,0" VerticalAlignment="Center">
+            <TextBlock Text="{Binding PositionText}" FontSize="20" FontWeight="SemiBold" VerticalAlignment="Center"
+                       IsVisible="{Binding IsImageShown}" />
+            <StackPanel>
+              <TextBlock Classes="count" Text="{Binding TotalCount}" />
+              <TextBlock Classes="dim" Text="{l:T Stats_Total}" />
+            </StackPanel>
+            <StackPanel>
+              <TextBlock Classes="count" Foreground="{StaticResource KeepHoverBrush}" Text="{Binding KeptCount}" />
+              <TextBlock Classes="dim" Text="{l:T Stats_Kept}" />
+            </StackPanel>
+            <StackPanel>
+              <TextBlock Classes="count" Foreground="{StaticResource RejectHoverBrush}" Text="{Binding RejectedCount}" />
+              <TextBlock Classes="dim" Text="{l:T Stats_Rejected}" />
+            </StackPanel>
+            <StackPanel>
+              <TextBlock Classes="count" Text="{Binding OpenCount}" />
+              <TextBlock Classes="dim" Text="{l:T Stats_Open}" />
+            </StackPanel>
+          </StackPanel>
+        </Grid>
+      </Border>
+
+      <Panel Grid.Row="2">
+        <!-- The picture -->
+        <Panel IsVisible="{Binding IsImageShown}">
+        <Border Classes="frame" Classes.kept="{Binding IsKept}" Classes.rejected="{Binding IsRejected}" Margin="14"
+                HorizontalAlignment="Center" VerticalAlignment="Center">
+          <Image Source="{Binding CurrentImage}" Stretch="Uniform" StretchDirection="DownOnly" Classes.rejected="{Binding IsRejected}" />
+        </Border>
+
+        <Border Classes="tag" Background="{StaticResource KeepBrush}" HorizontalAlignment="Left" IsVisible="{Binding IsKept}">
+          <StackPanel Orientation="Horizontal" Spacing="8">
+            <PathIcon Data="{StaticResource ThumbUpIcon}" Width="16" Height="16" Foreground="White" />
+            <TextBlock Text="{l:T Decision_Keep}" FontWeight="SemiBold" Foreground="White" />
+          </StackPanel>
+        </Border>
+        <Border Classes="tag" Background="{StaticResource RejectBrush}" HorizontalAlignment="Left" IsVisible="{Binding IsRejected}">
+          <StackPanel Orientation="Horizontal" Spacing="8">
+            <PathIcon Data="{StaticResource ThumbDownIcon}" Width="16" Height="16" Foreground="White" />
+            <TextBlock Text="{l:T Decision_Reject}" FontWeight="SemiBold" Foreground="White" />
+          </StackPanel>
+        </Border>
+        <Border Classes="tag" Background="{StaticResource AccentBrush}" HorizontalAlignment="Right" IsVisible="{Binding HasAssignment}">
+          <TextBlock Text="{Binding AssignmentText}" FontSize="16" FontWeight="SemiBold" Foreground="White" />
+        </Border>
+
+        <TextBlock Classes="dim" FontSize="15" HorizontalAlignment="Center" VerticalAlignment="Center"
+                   IsVisible="{Binding IsImageLoading}" Text="{l:T Review_Loading}" />
+
+        <StackPanel HorizontalAlignment="Center" VerticalAlignment="Center" Spacing="8" IsVisible="{Binding IsImageBroken}">
+          <TextBlock Classes="h2" HorizontalAlignment="Center" Text="{l:T Review_Broken_Title}" />
+          <TextBlock HorizontalAlignment="Center" Text="{Binding FileName}" />
+          <TextBlock Classes="dim" HorizontalAlignment="Center" Text="{l:T Review_Broken_Hint}" />
+        </StackPanel>
+
+        <!-- Short flash after each decision -->
+        <Border Background="{StaticResource KeepFlashBrush}" IsHitTestVisible="False" IsVisible="{Binding IsKeepFeedbackVisible}">
+          <PathIcon Data="{StaticResource ThumbUpIcon}" Width="140" Height="140" Foreground="White" />
+        </Border>
+        <Border Background="{StaticResource RejectFlashBrush}" IsHitTestVisible="False" IsVisible="{Binding IsRejectFeedbackVisible}">
+          <PathIcon Data="{StaticResource ThumbDownIcon}" Width="140" Height="140" Foreground="White" />
+        </Border>
+        </Panel>
+
+        <!-- Nothing to show -->
+        <Border Classes="card" MaxWidth="520" HorizontalAlignment="Center" VerticalAlignment="Center" IsVisible="{Binding IsEmptyProject}">
+          <StackPanel Spacing="14">
+            <TextBlock Classes="h1" Text="{l:T Review_Empty_Title}" />
+            <TextBlock TextWrapping="Wrap" Text="{l:T Review_Empty_Hint}" />
+            <Button Classes="primary" HorizontalAlignment="Left" Command="{Binding EditSourceFoldersCommand}" Content="{l:T Menu_EditSourceFolders}" />
+          </StackPanel>
+        </Border>
+
+        <!-- The overview: how far each step is, and what comes next -->
+        <ScrollViewer IsVisible="{Binding IsOverviewVisible}" VerticalScrollBarVisibility="Auto">
+          <Border Classes="card" MaxWidth="780" Margin="20" HorizontalAlignment="Center" VerticalAlignment="Center">
+            <StackPanel Spacing="16">
+              <StackPanel Spacing="6">
+                <TextBlock Classes="h1" Text="{Binding OverviewTitle}" />
+                <TextBlock Text="{Binding SummaryHint}" FontWeight="SemiBold" TextWrapping="Wrap" />
+              </StackPanel>
+
+              <!-- Selecting -->
+              <Border Classes="section">
+                <Grid ColumnDefinitions="*,Auto">
+                  <StackPanel Spacing="2" VerticalAlignment="Center">
+                    <TextBlock Classes="h2" Text="{l:T Overview_Select}" />
+                    <TextBlock Text="{Binding DecidedText}" TextWrapping="Wrap" />
+                  </StackPanel>
+                  <StackPanel Grid.Column="1" Orientation="Horizontal" Spacing="10" Margin="16,0,0,0" VerticalAlignment="Center">
+                    <Button Classes.primary="{Binding CanJumpToOpen}" IsVisible="{Binding HasOpenImages}"
+                            Command="{Binding JumpToFirstOpenCommand}" Content="{l:T Summary_JumpToOpen}" />
+                    <Button Command="{Binding ShowSelectionCommand}" Content="{l:T Review_ShowAll}" />
+                  </StackPanel>
+                </Grid>
+              </Border>
+
+              <!-- Refining -->
+              <Border Classes="section">
+                <Grid ColumnDefinitions="*,Auto">
+                  <StackPanel Spacing="2" VerticalAlignment="Center">
+                    <TextBlock Classes="h2" Text="{l:T Review_Refine}" />
+                    <TextBlock Text="{l:T Overview_RefineHint}" TextWrapping="Wrap" />
+                  </StackPanel>
+                  <Button Grid.Column="1" Margin="16,0,0,0" VerticalAlignment="Center" IsEnabled="{Binding CanStartLaterSteps}"
+                          Command="{Binding ShowRefiningCommand}" Content="{Binding RefineLabel}" />
+                </Grid>
+              </Border>
+
+              <!-- Assigning names, with the pictures per name -->
+              <Border Classes="section">
+                <StackPanel Spacing="10">
+                  <Grid ColumnDefinitions="*,Auto">
+                    <StackPanel Spacing="2" VerticalAlignment="Center">
+                      <TextBlock Classes="h2" Text="{l:T Review_Assign}" />
+                      <TextBlock Text="{Binding AssignedText}" TextWrapping="Wrap" />
+                    </StackPanel>
+                    <StackPanel Grid.Column="1" Orientation="Horizontal" Spacing="10" Margin="16,0,0,0" VerticalAlignment="Center">
+                      <Button Classes.primary="{Binding IsAssigningNextStep}" IsEnabled="{Binding CanStartLaterSteps}"
+                              Command="{Binding ShowAssigningCommand}" Content="{l:T Overview_Assign}" />
+                      <Button Classes.primary="{Binding IsAssignMode}" Command="{Binding FinalizeCommand}" Content="{l:T Review_Finalize}" />
+                    </StackPanel>
+                  </Grid>
+
+                  <StackPanel Spacing="4">
+                    <ItemsControl ItemsSource="{Binding RecipientChoices}">
+                      <ItemsControl.ItemTemplate>
+                        <DataTemplate x:DataType="vm:RecipientChoice">
+                          <!-- A click shows the pictures of this name, to check them before finalizing. -->
+                          <Button Classes="row" Focusable="False"
+                                  IsEnabled="{Binding HasImages}"
+                                  Command="{Binding $parent[ItemsControl].((vm:ReviewViewModel)DataContext).ViewRecipientImagesCommand}"
+                                  CommandParameter="{Binding}">
+                            <Grid ColumnDefinitions="40,*,Auto,24">
+                              <TextBlock Text="{Binding Glyph}" FontSize="20" />
+                              <TextBlock Grid.Column="1" Text="{Binding Name}" VerticalAlignment="Center" />
+                              <TextBlock Grid.Column="2" Text="{Binding Count}" FontWeight="SemiBold" VerticalAlignment="Center" />
+                              <TextBlock Grid.Column="3" Classes="dim" Text="›" FontSize="18" HorizontalAlignment="Right" VerticalAlignment="Center" />
+                            </Grid>
+                          </Button>
+                        </DataTemplate>
+                      </ItemsControl.ItemTemplate>
+                    </ItemsControl>
+                    <Button Classes="row" Focusable="False" IsEnabled="{Binding HasUnassignedImages}" Command="{Binding ViewUnassignedImagesCommand}">
+                      <Grid ColumnDefinitions="40,*,Auto,24">
+                        <TextBlock Grid.Column="1" Classes="dim" FontSize="14" Text="{l:T Summary_Unassigned}" VerticalAlignment="Center" />
+                        <TextBlock Grid.Column="2" Text="{Binding UnassignedCount}" FontWeight="SemiBold" VerticalAlignment="Center" />
+                        <TextBlock Grid.Column="3" Classes="dim" Text="›" FontSize="18" HorizontalAlignment="Right" VerticalAlignment="Center" />
+                      </Grid>
+                    </Button>
+                    <TextBlock Classes="dim" FontSize="13" Margin="0,4,0,0" TextWrapping="Wrap" Text="{l:T Summary_ViewHint}" />
+                  </StackPanel>
+
+                  <StackPanel Orientation="Horizontal" Spacing="10">
+                    <Button IsVisible="{Binding IsViewingRecipient}" Command="{Binding ViewAllKeptImagesCommand}" Content="{l:T Summary_ViewAllKept}" />
+                    <Button Command="{Binding ManageRecipientsCommand}" Content="{l:T Menu_ManageRecipients}" />
+                  </StackPanel>
+                </StackPanel>
+              </Border>
+
+              <!-- The target folder -->
+              <Border Classes="section">
+                <Grid ColumnDefinitions="*,Auto">
+                  <StackPanel Spacing="2" VerticalAlignment="Center">
+                    <TextBlock Classes="h2" Text="{l:T Summary_TargetFolder}" />
+                    <TextBlock Classes.pending="{Binding HasPendingChanges}" Text="{Binding PendingText}" />
+                    <TextBlock Classes="dim" Text="{Binding TargetFolder}" TextWrapping="Wrap" />
+                  </StackPanel>
+                  <StackPanel Grid.Column="1" Orientation="Horizontal" Spacing="10" Margin="16,0,0,0" VerticalAlignment="Center">
+                    <Button Classes.primary="{Binding IsSavingNextStep}" Command="{Binding SaveSelectionCommand}" Content="{l:T Review_SaveSelection}" />
+                    <Button Command="{Binding OpenTargetFolderCommand}" Content="{l:T Menu_OpenTargetFolder}" />
+                  </StackPanel>
+                </Grid>
+              </Border>
+            </StackPanel>
+          </Border>
+        </ScrollViewer>
+      </Panel>
+
+      <!-- Names to assign to; only while assigning -->
+      <Border Grid.Row="3" Classes="bar" IsVisible="{Binding IsAssignStepActive}">
+        <StackPanel Spacing="4">
+          <StackPanel Orientation="Horizontal" HorizontalAlignment="Center">
+            <ItemsControl ItemsSource="{Binding RecipientChoices}">
+              <ItemsControl.ItemsPanel>
+                <ItemsPanelTemplate>
+                  <WrapPanel />
+                </ItemsPanelTemplate>
+              </ItemsControl.ItemsPanel>
+              <ItemsControl.ItemTemplate>
+                <DataTemplate x:DataType="vm:RecipientChoice">
+                  <Button Classes="recipient" Classes.assigned="{Binding IsAssigned}"
+                          IsEnabled="{Binding $parent[ItemsControl].((vm:ReviewViewModel)DataContext).CanAssign}"
+                          Command="{Binding $parent[ItemsControl].((vm:ReviewViewModel)DataContext).AssignToCommand}"
+                          CommandParameter="{Binding}">
+                    <StackPanel Spacing="2">
+                      <TextBlock Text="{Binding Glyph}" FontSize="38" HorizontalAlignment="Center" />
+                      <TextBlock Text="{Binding Name}" FontWeight="SemiBold" HorizontalAlignment="Center" />
+                      <Border Classes="key" HorizontalAlignment="Center" IsVisible="{Binding Shortcut, Converter={x:Static StringConverters.IsNotNullOrEmpty}}">
+                        <TextBlock Text="{Binding Shortcut}" />
+                      </Border>
+                    </StackPanel>
+                  </Button>
+                </DataTemplate>
+              </ItemsControl.ItemTemplate>
+            </ItemsControl>
+            <Button Classes="recipient" VerticalAlignment="Stretch" IsEnabled="{Binding CanAssign}" Command="{Binding ClearAssignmentCommand}">
+              <StackPanel Spacing="6" VerticalAlignment="Center">
+                <TextBlock Text="{l:T Review_NoAssignment}" HorizontalAlignment="Center" />
+                <Border Classes="key" HorizontalAlignment="Center">
+                  <TextBlock Text="{l:T Key_Backspace}" />
+                </Border>
+              </StackPanel>
+            </Button>
+          </StackPanel>
+          <TextBlock Classes="dim" FontSize="13" HorizontalAlignment="Center" Text="{l:T Review_AssignHint}" />
+        </StackPanel>
+      </Border>
+
+      <!-- The actions: always in the same place -->
+      <Border Grid.Row="4" Classes="bar" Padding="16,10,16,14">
+        <StackPanel Spacing="8">
+          <TextBlock Classes="dim" Text="{Binding StatusText}" HorizontalAlignment="Center"
+                     IsVisible="{Binding StatusText, Converter={x:Static StringConverters.IsNotNullOrEmpty}}" />
+          <StackPanel Orientation="Horizontal" Spacing="10" HorizontalAlignment="Center">
+            <Button Classes="step" IsEnabled="{Binding CanGoBack}" Command="{Binding PreviousCommand}">
+              <StackPanel Orientation="Horizontal" Spacing="8">
+                <Border Classes="key"><TextBlock Text="←" /></Border>
+                <TextBlock Text="{l:T Review_Previous}" VerticalAlignment="Center" />
+              </StackPanel>
+            </Button>
+            <Button Classes="decision reject" IsEnabled="{Binding CanDecide}" Command="{Binding RejectCommand}">
+              <StackPanel Orientation="Horizontal" Spacing="12">
+                <PathIcon Data="{StaticResource ThumbDownIcon}" Width="26" Height="26" />
+                <TextBlock Text="{l:T Review_Reject}" VerticalAlignment="Center" />
+                <Border Classes="key"><TextBlock Text="↓" /></Border>
+              </StackPanel>
+            </Button>
+            <Button Classes="decision keep" IsEnabled="{Binding CanDecide}" Command="{Binding KeepCommand}">
+              <StackPanel Orientation="Horizontal" Spacing="12">
+                <PathIcon Data="{StaticResource ThumbUpIcon}" Width="26" Height="26" />
+                <TextBlock Text="{l:T Review_Keep}" VerticalAlignment="Center" />
+                <Border Classes="key"><TextBlock Text="↑" /></Border>
+              </StackPanel>
+            </Button>
+            <Button Classes="step" IsEnabled="{Binding CanGoForward}" Command="{Binding NextCommand}">
+              <StackPanel Orientation="Horizontal" Spacing="8">
+                <TextBlock Text="{l:T Review_Next}" VerticalAlignment="Center" />
+                <Border Classes="key"><TextBlock Text="→" /></Border>
+              </StackPanel>
+            </Button>
+          </StackPanel>
+        </StackPanel>
+      </Border>
+    </Grid>
+
+    <!-- The editor for names lies on top while it is open -->
+    <ContentControl Content="{Binding RecipientsEditor}" />
+  </Panel>
+</UserControl>

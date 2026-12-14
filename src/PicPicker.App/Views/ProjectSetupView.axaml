@@ -1,0 +1,76 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:vm="using:PicPicker.App.ViewModels"
+             xmlns:l="using:PicPicker.App.Localization"
+             x:Class="PicPicker.App.Views.ProjectSetupView"
+             x:ClassModifier="internal"
+             x:DataType="vm:ProjectSetupViewModel">
+  <ScrollViewer Background="{StaticResource SurfaceBrush}">
+    <StackPanel MaxWidth="760" Margin="32,40" Spacing="24">
+      <TextBlock Classes="h1" Text="{Binding Title}" />
+      <TextBlock TextWrapping="Wrap" IsVisible="{Binding HasHint}" Text="{Binding Hint}" />
+
+      <!-- Source folders -->
+      <Border Classes="card">
+        <StackPanel Spacing="12">
+          <TextBlock Classes="h2" Text="{l:T Setup_SourceFolders}" />
+          <TextBlock Classes="dim" TextWrapping="Wrap" Text="{l:T Setup_SourceFolders_Hint}" />
+          <ItemsControl ItemsSource="{Binding SourceFolders}">
+            <ItemsControl.ItemTemplate>
+              <DataTemplate x:DataType="vm:SourceFolderItem">
+                <Grid ColumnDefinitions="*,Auto" Margin="0,4">
+                  <StackPanel VerticalAlignment="Center">
+                    <TextBlock Text="{Binding Path}" TextTrimming="CharacterEllipsis" />
+                    <TextBlock Classes="error" FontSize="12" IsVisible="{Binding IsMissing}" Text="{l:T Setup_FolderMissing}" />
+                  </StackPanel>
+                  <StackPanel Grid.Column="1" Orientation="Horizontal" Spacing="6">
+                    <Button Padding="10,6" Content="↑" ToolTip.Tip="{l:T Setup_MoveUp}"
+                            Command="{Binding $parent[ItemsControl].((vm:ProjectSetupViewModel)DataContext).MoveSourceFolderUpCommand}"
+                            CommandParameter="{Binding}" />
+                    <Button Padding="10,6" Content="↓" ToolTip.Tip="{l:T Setup_MoveDown}"
+                            Command="{Binding $parent[ItemsControl].((vm:ProjectSetupViewModel)DataContext).MoveSourceFolderDownCommand}"
+                            CommandParameter="{Binding}" />
+                    <Button Padding="10,6" Content="{l:T Setup_Relocate}"
+                            IsVisible="{Binding $parent[ItemsControl].((vm:ProjectSetupViewModel)DataContext).IsExistingProject}"
+                            Command="{Binding $parent[ItemsControl].((vm:ProjectSetupViewModel)DataContext).RelocateSourceFolderCommand}"
+                            CommandParameter="{Binding}" />
+                    <Button Padding="10,6" Content="{l:T Setup_Remove}"
+                            Command="{Binding $parent[ItemsControl].((vm:ProjectSetupViewModel)DataContext).RemoveSourceFolderCommand}"
+                            CommandParameter="{Binding}" />
+                  </StackPanel>
+                </Grid>
+              </DataTemplate>
+            </ItemsControl.ItemTemplate>
+          </ItemsControl>
+          <Button HorizontalAlignment="Left" Command="{Binding AddSourceFoldersCommand}" Content="{l:T Setup_AddSourceFolders}" />
+        </StackPanel>
+      </Border>
+
+      <!-- Target folder and name -->
+      <Border Classes="card">
+        <StackPanel Spacing="12">
+          <TextBlock Classes="h2" Text="{l:T Setup_TargetFolder}" />
+          <TextBlock Classes="dim" TextWrapping="Wrap" Text="{l:T Setup_TargetFolder_Hint}" />
+          <Grid ColumnDefinitions="*,Auto">
+            <TextBlock VerticalAlignment="Center" TextTrimming="CharacterEllipsis"
+                       Text="{Binding TargetFolderText}" />
+            <Button Grid.Column="1" IsVisible="{Binding IsNewProject}"
+                    Command="{Binding ChooseTargetFolderCommand}" Content="{l:T Setup_ChooseTargetFolder}" />
+          </Grid>
+          <StackPanel Spacing="6" IsVisible="{Binding IsNewProject}">
+            <TextBlock Text="{l:T Setup_ProjectName}" />
+            <TextBox Text="{Binding ProjectName}" MaxLength="200" />
+          </StackPanel>
+        </StackPanel>
+      </Border>
+
+      <TextBlock Classes="error" Text="{Binding ErrorText}" />
+
+      <StackPanel Orientation="Horizontal" Spacing="12">
+        <Button Classes="primary" Padding="22,12" FontSize="16"
+                IsEnabled="{Binding CanConfirm}" Command="{Binding ConfirmCommand}" Content="{Binding ConfirmLabel}" />
+        <Button Padding="22,12" FontSize="16" Command="{Binding CancelCommand}" Content="{l:T Dialog_Cancel}" />
+      </StackPanel>
+    </StackPanel>
+  </ScrollViewer>
+</UserControl>

@@ -1,0 +1,9 @@
+# The environment in which scripts/build-all.sh builds the packages of PicPicker and in which
+# scripts/dotnet.sh builds and tests where no .NET SDK is installed: the .NET SDK, which builds
+# for every platform from Linux, NSIS for the Windows installers, zip, and Fontconfig, which
+# the tests that render the views need.
+FROM mcr.microsoft.com/dotnet/sdk:10.0
+
+RUN apt-get update \
+    && apt-get install -y --no-install-recommends nsis zip libfontconfig1 \
+    && rm -rf /var/lib/apt/lists/*

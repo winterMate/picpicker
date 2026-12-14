@@ -1,0 +1,74 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:vm="using:PicPicker.App.ViewModels"
+             xmlns:l="using:PicPicker.App.Localization"
+             x:Class="PicPicker.App.Views.RecipientsView"
+             x:ClassModifier="internal"
+             x:DataType="vm:RecipientsViewModel">
+  <Panel Background="{StaticResource BackdropBrush}">
+    <Border Classes="card" Width="560" MaxHeight="640" HorizontalAlignment="Center" VerticalAlignment="Center">
+      <Grid RowDefinitions="Auto,*,Auto,Auto" RowSpacing="16">
+        <StackPanel Spacing="6">
+          <TextBlock Classes="h1" Text="{l:T Recipients_Title}" />
+          <TextBlock Classes="dim" TextWrapping="Wrap" Text="{l:T Recipients_Intro}" />
+        </StackPanel>
+
+        <ScrollViewer Grid.Row="1">
+          <StackPanel Margin="0,0,16,0">
+            <TextBlock Classes="dim" Text="{l:T Recipients_None}" IsVisible="{Binding !Recipients.Count}" />
+            <ItemsControl ItemsSource="{Binding Recipients}">
+              <ItemsControl.ItemTemplate>
+                <DataTemplate x:DataType="vm:RecipientItem">
+                  <Grid ColumnDefinitions="Auto,*,Auto" Margin="0,4">
+                    <TextBlock Text="{Binding Glyph}" FontSize="30" VerticalAlignment="Center" />
+                    <TextBlock Grid.Column="1" Text="{Binding Name}" FontSize="16" Margin="12,0" VerticalAlignment="Center" TextTrimming="CharacterEllipsis" />
+                    <StackPanel Grid.Column="2" Orientation="Horizontal" Spacing="6">
+                      <Button Padding="10,6" Content="{l:T Recipients_Edit}"
+                              Command="{Binding $parent[ItemsControl].((vm:RecipientsViewModel)DataContext).EditCommand}"
+                              CommandParameter="{Binding}" />
+                      <Button Padding="10,6" Content="{l:T Recipients_Delete}"
+                              Command="{Binding $parent[ItemsControl].((vm:RecipientsViewModel)DataContext).DeleteCommand}"
+                              CommandParameter="{Binding}" />
+                    </StackPanel>
+                  </Grid>
+                </DataTemplate>
+              </ItemsControl.ItemTemplate>
+            </ItemsControl>
+          </StackPanel>
+        </ScrollViewer>
+
+        <!-- Form: adds a name, or saves the one being edited -->
+        <Border Grid.Row="2" Background="#22000000" CornerRadius="8" Padding="16">
+          <StackPanel Spacing="10">
+            <TextBlock Text="{l:T Recipients_Name}" />
+            <TextBox Text="{Binding NameInput}" MaxLength="40">
+              <TextBox.KeyBindings>
+                <KeyBinding Gesture="Enter" Command="{Binding SubmitCommand}" />
+              </TextBox.KeyBindings>
+            </TextBox>
+            <TextBlock Text="{l:T Recipients_Icon}" />
+            <ListBox ItemsSource="{Binding IconChoices}" SelectedItem="{Binding SelectedIcon}" Background="Transparent">
+              <ListBox.ItemsPanel>
+                <ItemsPanelTemplate>
+                  <WrapPanel />
+                </ItemsPanelTemplate>
+              </ListBox.ItemsPanel>
+              <ListBox.ItemTemplate>
+                <DataTemplate x:DataType="vm:IconChoice">
+                  <TextBlock Text="{Binding Glyph}" FontSize="26" />
+                </DataTemplate>
+              </ListBox.ItemTemplate>
+            </ListBox>
+            <TextBlock Classes="error" Text="{Binding ErrorText}" />
+            <StackPanel Orientation="Horizontal" Spacing="10">
+              <Button Classes="primary" Command="{Binding SubmitCommand}" Content="{Binding SubmitLabel}" />
+              <Button IsVisible="{Binding IsEditing}" Command="{Binding CancelEditCommand}" Content="{l:T Recipients_CancelEdit}" />
+            </StackPanel>
+          </StackPanel>
+        </Border>
+
+        <Button Grid.Row="3" HorizontalAlignment="Right" Command="{Binding CloseCommand}" Content="{l:T Recipients_Close}" />
+      </Grid>
+    </Border>
+  </Panel>
+</UserControl>

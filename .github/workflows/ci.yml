@@ -1,0 +1,137 @@
+name: CI
+
+on:
+  push:
+  pull_request:
+  # Publishing a release on GitHub builds the packages from its tag and attaches them to it.
+  release:
+    types: [published]
+  # The same for a release that already exists, started by hand.
+  workflow_dispatch:
+    inputs:
+      release_tag:
+        description: Tag of the existing release to build and attach the packages for, e.g. v1.0.0
+        required: true
+        type: string
+
+# Actions are pinned to the commit of a release, named in the comment behind it; Dependabot
+# (.github/dependabot.yml) proposes newer ones.
+permissions:
+  contents: read
+
+env:
+  # Set when the run belongs to a release: the tag whose sources are built.
+  RELEASE_TAG: ${{ github.event.release.tag_name || inputs.release_tag }}
+
+jobs:
+  version:
+    name: Version raised
+    runs-on: ubuntu-latest
+    env:
+      BASE: ${{ github.event.pull_request.base.sha || github.event.before }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0
+
+      # A new branch has no commit to compare with; its pull request is checked instead.
+      - name: Check that changes to the application raise its version
+        run: |
+          if git cat-file -e "$BASE^{commit}" 2> /dev/null; then
+            scripts/version.sh check "$BASE"
+          fi
+
+  build-and-test:
+    name: Build and test (${{ matrix.os }})
+    runs-on: ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest, macos-latest]
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: ${{ inputs.release_tag }}
+
+      - uses: actions/setup-dotnet@0f4a354dd5547a28c70b7853dbd95d5b67886e73 # v6.1.0
+        with:
+          global-json-file: global.json
+          # Keeps the downloaded NuGet packages between runs, for as long as the lock files stay the same.
+          cache: true
+          cache-dependency-path: '**/packages.lock.json'
+
+      # Fails if a packages.lock.json does not match the packages the projects ask for.
+      - name: Restore
+        run: dotnet restore --locked-mode
+
+      - name: Build
+        run: dotnet build --no-restore
+
+      # On one system the tests also measure coverage and fail if it falls below the share
+      # set in scripts/coverage.sh.
+      - name: Test with coverage
+        if: runner.os == 'Linux'
+        run: scripts/coverage.sh
+
+      - name: Test
+        if: runner.os != 'Linux'
+        run: dotnet test --no-build --report-xunit-trx --results-directory TestResults
+
+      - name: Check formatting
+        run: dotnet format --verify-no-changes --no-restore
+
+      # The results of every test, and on Linux the coverage report, to look at after a failure.
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        if: always()
+        with:
+          name: test-results-${{ matrix.os }}
+          path: TestResults
+          if-no-files-found: ignore
+
+  packages:
+    name: Packages
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: ${{ inputs.release_tag }}
+
+      - name: Check that the tag of the release names the version
+        if: env.RELEASE_TAG != ''
+        run: |
+          version="$(scripts/version.sh show)"
+          if [ "$RELEASE_TAG" != "v$version" ]; then
+            echo "::error::The release has the tag $RELEASE_TAG, but its sources have the version $version. The tag must be v$version."
+            exit 1
+          fi
+
+      # The same build as on a developer's machine: all platforms, inside the container.
+      - name: Build the packages for all platforms
+        run: CONTAINER_ENGINE=docker scripts/build-all.sh
+
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: packages
+          path: publish/PicPicker-*
+          if-no-files-found: error
+          # The files are archives and installers, compressed already.
+          compression-level: 0
+
+  release:
+    name: Attach the packages to the release
+    if: github.event_name == 'release' || github.event_name == 'workflow_dispatch'
+    needs: [build-and-test, packages]
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: packages
+          path: packages
+
+      # --clobber replaces files of the same name, so that a run can be repeated.
+      - name: Upload the packages
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh release upload "$RELEASE_TAG" packages/* --clobber --repo "$GITHUB_REPOSITORY"

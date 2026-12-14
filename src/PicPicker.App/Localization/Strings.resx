@@ -1,0 +1,614 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <data name="PluralRule" xml:space="preserve">
+    <value>one-other</value>
+    <comment>Plural rule of this language: one-other, zero-one-other, one-few-many or other. See PluralRules.cs.</comment>
+  </data>
+  <data name="Menu_Project" xml:space="preserve">
+    <value>Project</value>
+  </data>
+  <data name="Menu_NewProject" xml:space="preserve">
+    <value>New project…</value>
+  </data>
+  <data name="Menu_OpenProject" xml:space="preserve">
+    <value>Open project…</value>
+  </data>
+  <data name="Menu_RecentProjects" xml:space="preserve">
+    <value>Recent projects</value>
+  </data>
+  <data name="Menu_EditSourceFolders" xml:space="preserve">
+    <value>Edit source folders…</value>
+  </data>
+  <data name="Menu_ManageRecipients" xml:space="preserve">
+    <value>Manage albums…</value>
+  </data>
+  <data name="Menu_OpenTargetFolder" xml:space="preserve">
+    <value>Open target folder</value>
+  </data>
+  <data name="Menu_CloseProject" xml:space="preserve">
+    <value>Close project</value>
+  </data>
+  <data name="Menu_Quit" xml:space="preserve">
+    <value>Quit</value>
+  </data>
+  <data name="Menu_Language" xml:space="preserve">
+    <value>Language</value>
+  </data>
+  <data name="Menu_Help" xml:space="preserve">
+    <value>Help</value>
+  </data>
+  <data name="Menu_Shortcuts" xml:space="preserve">
+    <value>Keyboard shortcuts</value>
+  </data>
+  <data name="App_Version" xml:space="preserve">
+    <value>Version {version}</value>
+  </data>
+  <data name="Dialog_Ok" xml:space="preserve">
+    <value>OK</value>
+  </data>
+  <data name="Dialog_Cancel" xml:space="preserve">
+    <value>Cancel</value>
+  </data>
+  <data name="Error_Title" xml:space="preserve">
+    <value>Error</value>
+  </data>
+  <data name="Error_CannotOpenProject_Title" xml:space="preserve">
+    <value>The project could not be opened</value>
+  </data>
+  <data name="Error_ProjectFileNotFound" xml:space="preserve">
+    <value>The project file no longer exists.</value>
+  </data>
+  <data name="Error_ProjectFileUnreadable" xml:space="preserve">
+    <value>The project file could not be read: {detail}</value>
+  </data>
+  <data name="Error_ProjectFileInvalidJson" xml:space="preserve">
+    <value>The file is not valid JSON. It was left unchanged.</value>
+  </data>
+  <data name="Error_NotAProjectFile" xml:space="preserve">
+    <value>The file is not a PicPicker project file.</value>
+  </data>
+  <data name="Error_UnsupportedVersion" xml:space="preserve">
+    <value>The file uses format version {version}, which this version of PicPicker does not know. It was left unchanged.</value>
+  </data>
+  <data name="Error_ProjectFileInvalid" xml:space="preserve">
+    <value>The project file is invalid at “{location}”: {detail} It was left unchanged.</value>
+  </data>
+  <data name="Error_CannotCreateProject" xml:space="preserve">
+    <value>The project could not be created: {detail}</value>
+  </data>
+  <data name="Error_CannotSaveProject" xml:space="preserve">
+    <value>The project file could not be written: {detail}</value>
+  </data>
+  <data name="Error_Unexpected_Title" xml:space="preserve">
+    <value>Something unexpected happened</value>
+  </data>
+  <data name="Error_Unexpected_Message" xml:space="preserve">
+    <value>PicPicker ran into a problem it was not prepared for. All decisions are saved. If something no longer works as it should, restarting PicPicker helps. The details are in the log file named below.</value>
+  </data>
+  <data name="Setup_Title_New" xml:space="preserve">
+    <value>New project</value>
+  </data>
+  <data name="Setup_Title_Edit" xml:space="preserve">
+    <value>Source folders</value>
+  </data>
+  <data name="Setup_SourceFolders" xml:space="preserve">
+    <value>Source folders</value>
+  </data>
+  <data name="Setup_SourceFolders_Hint" xml:space="preserve">
+    <value>Pictures are read from these folders, including subfolders. Originals are never changed.</value>
+  </data>
+  <data name="Setup_AddSourceFolders" xml:space="preserve">
+    <value>Add folders…</value>
+  </data>
+  <data name="Setup_Remove" xml:space="preserve">
+    <value>Remove</value>
+  </data>
+  <data name="Setup_MoveUp" xml:space="preserve">
+    <value>Move up</value>
+  </data>
+  <data name="Setup_MoveDown" xml:space="preserve">
+    <value>Move down</value>
+  </data>
+  <data name="Setup_Relocate" xml:space="preserve">
+    <value>Change location…</value>
+  </data>
+  <data name="Setup_FolderMissing" xml:space="preserve">
+    <value>Folder not found</value>
+  </data>
+  <data name="Setup_TargetFolder" xml:space="preserve">
+    <value>Target folder</value>
+  </data>
+  <data name="Setup_TargetFolder_Hint" xml:space="preserve">
+    <value>Kept pictures are copied into this folder. The project file is stored here as well.</value>
+  </data>
+  <data name="Setup_TargetFolder_None" xml:space="preserve">
+    <value>No folder chosen yet</value>
+  </data>
+  <data name="Setup_ChooseTargetFolder" xml:space="preserve">
+    <value>Choose folder…</value>
+  </data>
+  <data name="Setup_ProjectName" xml:space="preserve">
+    <value>Project name</value>
+  </data>
+  <data name="Setup_Create" xml:space="preserve">
+    <value>Create project</value>
+  </data>
+  <data name="Setup_Apply" xml:space="preserve">
+    <value>Apply</value>
+  </data>
+  <data name="Setup_PickSourceFolders" xml:space="preserve">
+    <value>Choose source folders</value>
+  </data>
+  <data name="Setup_PickNewLocation" xml:space="preserve">
+    <value>Choose the new location of the folder</value>
+  </data>
+  <data name="Setup_PickTargetFolder" xml:space="preserve">
+    <value>Choose target folder</value>
+  </data>
+  <data name="Setup_ExistingProject_Title" xml:space="preserve">
+    <value>This folder already contains a project</value>
+  </data>
+  <data name="Setup_ExistingProject_Message" xml:space="preserve">
+    <value>The existing project is not overwritten. Open it instead?</value>
+  </data>
+  <data name="Setup_ExistingProject_Open" xml:space="preserve">
+    <value>Open project</value>
+  </data>
+  <data name="Setup_Error_NoSourceFolder" xml:space="preserve">
+    <value>Add at least one source folder.</value>
+  </data>
+  <data name="Setup_Error_NoTargetFolder" xml:space="preserve">
+    <value>Choose a target folder.</value>
+  </data>
+  <data name="Setup_Error_DuplicateSourceFolder" xml:space="preserve">
+    <value>A source folder is listed twice.</value>
+  </data>
+  <data name="Setup_Error_TargetIsSourceFolder" xml:space="preserve">
+    <value>The target folder must not be one of the source folders.</value>
+  </data>
+  <data name="Start_Subtitle" xml:space="preserve">
+    <value>Pick the best pictures quickly.</value>
+  </data>
+  <data name="Start_NewProject" xml:space="preserve">
+    <value>New project</value>
+  </data>
+  <data name="Start_OpenProject" xml:space="preserve">
+    <value>Open project…</value>
+  </data>
+  <data name="Start_Recent" xml:space="preserve">
+    <value>Recent projects</value>
+  </data>
+  <data name="Start_Continue" xml:space="preserve">
+    <value>Continue</value>
+  </data>
+  <data name="Start_Forget" xml:space="preserve">
+    <value>Remove from list</value>
+  </data>
+  <data name="Start_Missing" xml:space="preserve">
+    <value>Project file not found</value>
+  </data>
+  <data name="Start_Progress" xml:space="preserve">
+    <value>{kept} kept · {rejected} rejected · {open} open</value>
+  </data>
+  <data name="Review_Mode_All" xml:space="preserve">
+    <value>All pictures</value>
+  </data>
+  <data name="Review_Mode_Refine" xml:space="preserve">
+    <value>Refining</value>
+  </data>
+  <data name="Review_Mode_Assign" xml:space="preserve">
+    <value>Assigning to albums</value>
+  </data>
+  <data name="Decision_Keep" xml:space="preserve">
+    <value>Kept</value>
+  </data>
+  <data name="Decision_Reject" xml:space="preserve">
+    <value>Rejected</value>
+  </data>
+  <data name="Decision_Open" xml:space="preserve">
+    <value>Open</value>
+  </data>
+  <data name="Review_Keep" xml:space="preserve">
+    <value>Keep</value>
+  </data>
+  <data name="Review_Reject" xml:space="preserve">
+    <value>Reject</value>
+  </data>
+  <data name="Review_Previous" xml:space="preserve">
+    <value>Back</value>
+  </data>
+  <data name="Review_Next" xml:space="preserve">
+    <value>Next</value>
+  </data>
+  <data name="Review_Refine" xml:space="preserve">
+    <value>Refine</value>
+  </data>
+  <data name="Review_SaveSelection" xml:space="preserve">
+    <value>Save selection</value>
+  </data>
+  <data name="Review_Assign" xml:space="preserve">
+    <value>Assign to albums</value>
+  </data>
+  <data name="Review_Finalize" xml:space="preserve">
+    <value>Finalize</value>
+  </data>
+  <data name="Review_ShowAll" xml:space="preserve">
+    <value>Show all pictures</value>
+  </data>
+  <data name="Review_AssignHint" xml:space="preserve">
+    <value>A picture can be in several albums. Choose again to remove it from the album; continue with →.</value>
+  </data>
+  <data name="Review_NoAssignment" xml:space="preserve">
+    <value>No album</value>
+  </data>
+  <data name="Review_Pending_None" xml:space="preserve">
+    <value>Everything saved</value>
+  </data>
+  <data name="Review_Pending_one" xml:space="preserve">
+    <value>{count} unsaved change</value>
+  </data>
+  <data name="Review_Pending_other" xml:space="preserve">
+    <value>{count} unsaved changes</value>
+  </data>
+  <data name="Stats_Total" xml:space="preserve">
+    <value>Total</value>
+  </data>
+  <data name="Stats_Kept" xml:space="preserve">
+    <value>Kept</value>
+  </data>
+  <data name="Stats_Rejected" xml:space="preserve">
+    <value>Rejected</value>
+  </data>
+  <data name="Stats_Open" xml:space="preserve">
+    <value>Open</value>
+  </data>
+  <data name="Review_Loading" xml:space="preserve">
+    <value>Loading…</value>
+  </data>
+  <data name="Review_Broken_Title" xml:space="preserve">
+    <value>This picture cannot be displayed</value>
+  </data>
+  <data name="Review_Broken_Hint" xml:space="preserve">
+    <value>It can still be decided on or skipped.</value>
+  </data>
+  <data name="Review_Empty_Title" xml:space="preserve">
+    <value>No pictures found</value>
+  </data>
+  <data name="Review_Empty_Hint" xml:space="preserve">
+    <value>The source folders contain no supported pictures.</value>
+  </data>
+  <data name="Review_UnreadableSources_Title" xml:space="preserve">
+    <value>Some source folders could not be read</value>
+  </data>
+  <data name="Review_UnreadableSources_Message" xml:space="preserve">
+    <value>They are missing or not accessible; the other folders were read. If a folder was moved, its new location can be set under “Edit source folders”.</value>
+  </data>
+  <data name="Recipient_All" xml:space="preserve">
+    <value>All</value>
+  </data>
+  <data name="Summary_Title_All" xml:space="preserve">
+    <value>All pictures seen</value>
+  </data>
+  <data name="Summary_Title_Refine" xml:space="preserve">
+    <value>Refining pass finished</value>
+  </data>
+  <data name="Summary_Title_Assign" xml:space="preserve">
+    <value>Assignment</value>
+  </data>
+  <data name="Summary_RefineAgain" xml:space="preserve">
+    <value>Refine again</value>
+  </data>
+  <data name="Summary_JumpToOpen" xml:space="preserve">
+    <value>Go to open pictures</value>
+  </data>
+  <data name="Summary_TargetFolder" xml:space="preserve">
+    <value>Target folder</value>
+  </data>
+  <data name="Summary_Unassigned" xml:space="preserve">
+    <value>Not assigned</value>
+  </data>
+  <data name="Summary_Hint_OpenLeft" xml:space="preserve">
+    <value>Some pictures have no decision yet.</value>
+  </data>
+  <data name="Summary_Hint_Save" xml:space="preserve">
+    <value>Next step: save the selection, so that the kept pictures are copied into the target folder.</value>
+  </data>
+  <data name="Summary_Hint_Assign" xml:space="preserve">
+    <value>The selection is saved. Next step: refine it further or assign pictures to albums.</value>
+  </data>
+  <data name="Summary_Hint_NothingKept" xml:space="preserve">
+    <value>No picture is kept yet.</value>
+  </data>
+  <data name="Summary_Hint_Unassigned" xml:space="preserve">
+    <value>Some kept pictures are not in any album yet, or there are no albums. They will not be put into any folder.</value>
+  </data>
+  <data name="Summary_Hint_Finalize" xml:space="preserve">
+    <value>Next step: finalize, so that a folder is created for each album.</value>
+  </data>
+  <data name="Summary_Hint_Done" xml:space="preserve">
+    <value>Everything is assigned and finalized.</value>
+  </data>
+  <data name="Busy_Scanning" xml:space="preserve">
+    <value>Reading pictures…</value>
+  </data>
+  <data name="Busy_ImagesFound_one" xml:space="preserve">
+    <value>{count} picture found</value>
+  </data>
+  <data name="Busy_ImagesFound_other" xml:space="preserve">
+    <value>{count} pictures found</value>
+  </data>
+  <data name="Busy_SavingSelection" xml:space="preserve">
+    <value>Saving selection…</value>
+  </data>
+  <data name="Busy_Finalizing" xml:space="preserve">
+    <value>Finalizing…</value>
+  </data>
+  <data name="Busy_Cancel" xml:space="preserve">
+    <value>Cancel</value>
+  </data>
+  <data name="Status_NothingToSave" xml:space="preserve">
+    <value>Nothing to save: the target folder matches the selection.</value>
+  </data>
+  <data name="Status_SelectionSaved" xml:space="preserve">
+    <value>Selection saved: {copied} copied, {removed} removed.</value>
+  </data>
+  <data name="Status_Finalized" xml:space="preserve">
+    <value>Finalized: {copied} copied, {removed} removed.</value>
+  </data>
+  <data name="Status_CopyCancelled" xml:space="preserve">
+    <value>Cancelled. What was copied so far stays.</value>
+  </data>
+  <data name="Status_CannotOpenFolder" xml:space="preserve">
+    <value>The folder could not be opened.</value>
+  </data>
+  <data name="Copy_Failures_Title" xml:space="preserve">
+    <value>Not everything could be copied</value>
+  </data>
+  <data name="Copy_Failures_Message_one" xml:space="preserve">
+    <value>{count} picture could not be processed and stays marked as unsaved.</value>
+  </data>
+  <data name="Copy_Failures_Message_other" xml:space="preserve">
+    <value>{count} pictures could not be processed and stay marked as unsaved.</value>
+  </data>
+  <data name="Recipient_All_Folder" xml:space="preserve">
+    <value>all</value>
+    <comment>Name of the folder for pictures assigned to “All”. Becomes a folder name: lower case, no special characters.</comment>
+  </data>
+  <data name="Finalize_All_Title" xml:space="preserve">
+    <value>Pictures for “All”</value>
+  </data>
+  <data name="Finalize_All_Message_one" xml:space="preserve">
+    <value>{count} picture is marked for “All”. Where should it be copied to?</value>
+  </data>
+  <data name="Finalize_All_Message_other" xml:space="preserve">
+    <value>{count} pictures are marked for “All”. Where should they be copied to?</value>
+  </data>
+  <data name="Finalize_All_EveryFolder" xml:space="preserve">
+    <value>Into every album’s folder</value>
+  </data>
+  <data name="Finalize_All_OwnFolder" xml:space="preserve">
+    <value>Into a separate folder “{folder}”</value>
+  </data>
+  <data name="Review_Viewing_Recipient" xml:space="preserve">
+    <value>Pictures for {name}</value>
+  </data>
+  <data name="Review_Viewing_Unassigned" xml:space="preserve">
+    <value>Pictures without an album</value>
+  </data>
+  <data name="Summary_ViewHint" xml:space="preserve">
+    <value>Click an album to look through its pictures before finalizing.</value>
+  </data>
+  <data name="Summary_ViewAllKept" xml:space="preserve">
+    <value>All kept pictures</value>
+  </data>
+  <data name="Review_Mode_Preview" xml:space="preserve">
+    <value>Preview – no project yet</value>
+  </data>
+  <data name="Setup_Hint_FromPreview" xml:space="preserve">
+    <value>Keeping, rejecting and assigning pictures needs a project. Choose a target folder and a name; your pictures stay where they are.</value>
+  </data>
+  <data name="Finalize_Unassigned_Title" xml:space="preserve">
+    <value>Pictures without an album</value>
+  </data>
+  <data name="Finalize_Unassigned_Message_one" xml:space="preserve">
+    <value>{count} kept picture is not in any album and will not be put into any folder. Finalize anyway?</value>
+  </data>
+  <data name="Finalize_Unassigned_Message_other" xml:space="preserve">
+    <value>{count} kept pictures are not in any album and will not be put into any folder. Finalize anyway?</value>
+  </data>
+  <data name="Leave_Pending_Title" xml:space="preserve">
+    <value>The selection is not saved yet</value>
+  </data>
+  <data name="Leave_Pending_Message_one" xml:space="preserve">
+    <value>{count} change has not been carried over to the target folder. It stays noted in the project.</value>
+  </data>
+  <data name="Leave_Pending_Message_other" xml:space="preserve">
+    <value>{count} changes have not been carried over to the target folder. They stay noted in the project.</value>
+  </data>
+  <data name="Leave_Pending_Leave" xml:space="preserve">
+    <value>Continue without saving</value>
+  </data>
+  <data name="Leave_Busy_Title" xml:space="preserve">
+    <value>Copying is still in progress</value>
+  </data>
+  <data name="Leave_Busy_Message" xml:space="preserve">
+    <value>Wait until it is finished, or stop? Pictures copied so far stay copied.</value>
+  </data>
+  <data name="Leave_Busy_Wait" xml:space="preserve">
+    <value>Wait</value>
+  </data>
+  <data name="Leave_Busy_Stop" xml:space="preserve">
+    <value>Stop copying</value>
+  </data>
+  <data name="Recipients_Title" xml:space="preserve">
+    <value>Albums</value>
+  </data>
+  <data name="Recipients_Intro" xml:space="preserve">
+    <value>Each album gets its own folder when finalizing. “All” always exists.</value>
+  </data>
+  <data name="Recipients_None" xml:space="preserve">
+    <value>No albums yet</value>
+  </data>
+  <data name="Recipients_Name" xml:space="preserve">
+    <value>Name</value>
+  </data>
+  <data name="Recipients_Icon" xml:space="preserve">
+    <value>Icon</value>
+  </data>
+  <data name="Recipients_Add" xml:space="preserve">
+    <value>Add</value>
+  </data>
+  <data name="Recipients_Save" xml:space="preserve">
+    <value>Save</value>
+  </data>
+  <data name="Recipients_Edit" xml:space="preserve">
+    <value>Edit</value>
+  </data>
+  <data name="Recipients_Delete" xml:space="preserve">
+    <value>Delete</value>
+  </data>
+  <data name="Recipients_CancelEdit" xml:space="preserve">
+    <value>Cancel</value>
+  </data>
+  <data name="Recipients_Close" xml:space="preserve">
+    <value>Done</value>
+  </data>
+  <data name="Recipients_Delete_Title" xml:space="preserve">
+    <value>Delete album</value>
+  </data>
+  <data name="Recipients_Delete_Message" xml:space="preserve">
+    <value>Delete the album “{name}”? Its pictures lose this assignment.</value>
+  </data>
+  <data name="Recipients_Delete_Confirm" xml:space="preserve">
+    <value>Delete</value>
+  </data>
+  <data name="Recipients_Error_Empty" xml:space="preserve">
+    <value>Enter a name.</value>
+  </data>
+  <data name="Recipients_Error_TooLong" xml:space="preserve">
+    <value>The name may have at most {max} characters.</value>
+  </data>
+  <data name="Recipients_Error_InvalidCharacter" xml:space="preserve">
+    <value>The name must not contain any of these characters: / \ : * ? " &lt; &gt; |</value>
+  </data>
+  <data name="Recipients_Error_InvalidStartOrEnd" xml:space="preserve">
+    <value>The name must not start or end with a dot or a space.</value>
+  </data>
+  <data name="Recipients_Error_ReservedDeviceName" xml:space="preserve">
+    <value>This name is reserved by Windows and cannot be used as a folder name.</value>
+  </data>
+  <data name="Recipients_Error_ReservedForAll" xml:space="preserve">
+    <value>This name is reserved for “All”.</value>
+  </data>
+  <data name="Recipients_Error_Duplicate" xml:space="preserve">
+    <value>An album with this name already exists.</value>
+  </data>
+  <data name="Help_Title" xml:space="preserve">
+    <value>Keyboard shortcuts</value>
+  </data>
+  <data name="Help_Close" xml:space="preserve">
+    <value>Close</value>
+  </data>
+  <data name="Help_Keep" xml:space="preserve">
+    <value>Keep (thumbs up)</value>
+  </data>
+  <data name="Help_Reject" xml:space="preserve">
+    <value>Reject (thumbs down)</value>
+  </data>
+  <data name="Help_Next" xml:space="preserve">
+    <value>Next picture, without deciding</value>
+  </data>
+  <data name="Help_Previous" xml:space="preserve">
+    <value>Previous picture</value>
+  </data>
+  <data name="Help_Refine" xml:space="preserve">
+    <value>Refine the selection, on/off</value>
+  </data>
+  <data name="Help_Save" xml:space="preserve">
+    <value>Save selection</value>
+  </data>
+  <data name="Help_AssignNumber" xml:space="preserve">
+    <value>Assigning: add to or remove from an album</value>
+  </data>
+  <data name="Help_AssignAll" xml:space="preserve">
+    <value>Assigning: “All”</value>
+  </data>
+  <data name="Help_ClearAssignment" xml:space="preserve">
+    <value>Assigning: remove from all albums</value>
+  </data>
+  <data name="Help_Undo" xml:space="preserve">
+    <value>Undo the last decision or assignment</value>
+  </data>
+  <data name="Help_NewProject" xml:space="preserve">
+    <value>New project</value>
+  </data>
+  <data name="Help_OpenProject" xml:space="preserve">
+    <value>Open project</value>
+  </data>
+  <data name="Help_CloseProject" xml:space="preserve">
+    <value>Close project</value>
+  </data>
+  <data name="Help_FullScreen" xml:space="preserve">
+    <value>Full screen, on/off</value>
+  </data>
+  <data name="Help_Shortcuts" xml:space="preserve">
+    <value>Show this overview</value>
+  </data>
+  <data name="Help_Quit" xml:space="preserve">
+    <value>Quit (Esc first leaves full screen or closes what is open on top)</value>
+  </data>
+  <data name="Key_Space" xml:space="preserve">
+    <value>Space</value>
+  </data>
+  <data name="Key_Backspace" xml:space="preserve">
+    <value>Backspace</value>
+  </data>
+  <data name="Key_Control" xml:space="preserve">
+    <value>Ctrl</value>
+  </data>
+  <data name="Key_Or" xml:space="preserve">
+    <value>or</value>
+  </data>
+  <data name="Step_Overview" xml:space="preserve">
+    <value>Overview</value>
+  </data>
+  <data name="Step_Select" xml:space="preserve">
+    <value>1 · Select</value>
+  </data>
+  <data name="Step_Refine" xml:space="preserve">
+    <value>2 · Refine</value>
+  </data>
+  <data name="Step_Assign" xml:space="preserve">
+    <value>3 · Assign to albums</value>
+  </data>
+  <data name="Step_KeptCount" xml:space="preserve">
+    <value>{count} kept</value>
+  </data>
+  <data name="Overview_Select" xml:space="preserve">
+    <value>Selection</value>
+  </data>
+  <data name="Overview_Decided" xml:space="preserve">
+    <value>{decided} of {total} pictures decided</value>
+  </data>
+  <data name="Overview_Assigned" xml:space="preserve">
+    <value>{assigned} of {kept} kept pictures are in an album</value>
+  </data>
+  <data name="Overview_RefineHint" xml:space="preserve">
+    <value>Go through the kept pictures once more and take out the weaker ones.</value>
+  </data>
+  <data name="Overview_Assign" xml:space="preserve">
+    <value>Assign</value>
+  </data>
+</root>

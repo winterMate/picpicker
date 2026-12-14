@@ -1,0 +1,84 @@
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:vm="using:PicPicker.App.ViewModels"
+        xmlns:input="using:PicPicker.App.Input"
+        xmlns:l="using:PicPicker.App.Localization"
+        x:Class="PicPicker.App.Views.MainWindow"
+        x:ClassModifier="internal"
+        x:DataType="vm:MainWindowViewModel"
+        Title="{Binding WindowTitle}"
+        Icon="/Assets/picpicker.ico"
+        Width="1320" Height="860" MinWidth="1240" MinHeight="680"
+        WindowStartupLocation="CenterScreen">
+  <Panel>
+    <DockPanel>
+      <!-- Hidden on macOS, where the menu bar at the top of the screen shows the menus: see MacMenuBar. -->
+      <Menu x:Name="WindowMenu" DockPanel.Dock="Top">
+        <MenuItem Header="{l:T Menu_Project}">
+          <MenuItem Header="{l:T Menu_NewProject}" Command="{Binding NewProjectCommand}" />
+          <MenuItem Header="{l:T Menu_OpenProject}" Command="{Binding OpenProjectCommand}" />
+          <MenuItem Header="{l:T Menu_RecentProjects}" ItemsSource="{Binding RecentProjects}">
+            <MenuItem.ItemContainerTheme>
+              <ControlTheme TargetType="MenuItem" BasedOn="{StaticResource {x:Type MenuItem}}" x:DataType="vm:RecentProjectItem">
+                <Setter Property="Header" Value="{Binding Name}" />
+                <Setter Property="IsEnabled" Value="{Binding IsAvailable}" />
+                <Setter Property="Command" Value="{Binding $parent[Window].((vm:MainWindowViewModel)DataContext).OpenRecentProjectCommand}" />
+                <Setter Property="CommandParameter" Value="{Binding}" />
+              </ControlTheme>
+            </MenuItem.ItemContainerTheme>
+          </MenuItem>
+          <Separator />
+          <MenuItem Header="{l:T Menu_EditSourceFolders}" Command="{Binding EditSourceFoldersCommand}" IsEnabled="{Binding IsReviewing}" />
+          <MenuItem Header="{l:T Menu_ManageRecipients}" Command="{Binding ManageRecipientsCommand}" IsEnabled="{Binding IsReviewing}" />
+          <MenuItem Header="{l:T Menu_OpenTargetFolder}" Command="{Binding OpenTargetFolderCommand}" IsEnabled="{Binding HasProject}" />
+          <MenuItem Header="{l:T Menu_CloseProject}" Command="{Binding CloseProjectCommand}" IsEnabled="{Binding HasProject}" />
+          <Separator />
+          <MenuItem Header="{l:T Menu_Quit}" Command="{Binding QuitCommand}" />
+        </MenuItem>
+        <MenuItem Header="{l:T Menu_Language}" ItemsSource="{Binding Languages}">
+          <MenuItem.ItemContainerTheme>
+            <ControlTheme TargetType="MenuItem" BasedOn="{StaticResource {x:Type MenuItem}}" x:DataType="vm:LanguageItem">
+              <Setter Property="Header" Value="{Binding Name}" />
+              <Setter Property="ToggleType" Value="Radio" />
+              <Setter Property="IsChecked" Value="{Binding IsCurrent, Mode=OneWay}" />
+              <Setter Property="Command" Value="{Binding $parent[Window].((vm:MainWindowViewModel)DataContext).SetLanguageCommand}" />
+              <Setter Property="CommandParameter" Value="{Binding}" />
+            </ControlTheme>
+          </MenuItem.ItemContainerTheme>
+        </MenuItem>
+        <MenuItem Header="{l:T Menu_Help}">
+          <MenuItem Header="{l:T Menu_Shortcuts}" Command="{Binding ShowShortcutsCommand}" />
+          <Separator />
+          <!-- Only shows the version; there is nothing to do with it. -->
+          <MenuItem Header="{Binding VersionText}" IsEnabled="False" />
+        </MenuItem>
+      </Menu>
+
+      <ContentControl Content="{Binding CurrentPage}" />
+    </DockPanel>
+
+    <!-- Overview of shortcuts -->
+    <Panel Background="{StaticResource BackdropBrush}" IsVisible="{Binding IsShortcutHelpVisible}">
+      <Border Classes="card" MaxWidth="620" HorizontalAlignment="Center" VerticalAlignment="Center">
+        <StackPanel Spacing="16">
+          <TextBlock Classes="h1" Text="{l:T Help_Title}" />
+          <ItemsControl ItemsSource="{Binding ShortcutHelpItems}">
+            <ItemsControl.ItemTemplate>
+              <DataTemplate x:DataType="input:ShortcutHelpItem">
+                <Grid ColumnDefinitions="190,*" Margin="0,3">
+                  <TextBlock Text="{Binding Keys}" FontWeight="SemiBold" />
+                  <TextBlock Grid.Column="1" Text="{Binding Description}" TextWrapping="Wrap" />
+                </Grid>
+              </DataTemplate>
+            </ItemsControl.ItemTemplate>
+          </ItemsControl>
+          <Button HorizontalAlignment="Right" Focusable="False" Command="{Binding HideShortcutsCommand}" Content="{l:T Help_Close}" />
+        </StackPanel>
+      </Border>
+    </Panel>
+
+    <!-- Progress and dialogs cover everything, including the menu -->
+    <ContentControl Content="{Binding Busy}" />
+    <ContentControl Content="{Binding Dialog}" />
+  </Panel>
+</Window>

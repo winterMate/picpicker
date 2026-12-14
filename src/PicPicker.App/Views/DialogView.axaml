@@ -1,0 +1,39 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:vm="using:PicPicker.App.ViewModels"
+             x:Class="PicPicker.App.Views.DialogView"
+             x:ClassModifier="internal"
+             x:DataType="vm:DialogViewModel">
+  <Panel Background="{StaticResource BackdropBrush}">
+    <Border Classes="card" MaxWidth="620" HorizontalAlignment="Center" VerticalAlignment="Center">
+      <StackPanel Spacing="16">
+        <TextBlock Classes="h2" Text="{Binding Title}" TextWrapping="Wrap" />
+        <TextBlock Text="{Binding Message}" TextWrapping="Wrap" />
+        <ScrollViewer MaxHeight="180" IsVisible="{Binding HasDetails}">
+          <ItemsControl ItemsSource="{Binding Details}">
+            <ItemsControl.ItemTemplate>
+              <DataTemplate x:DataType="x:String">
+                <TextBlock Classes="dim" Text="{Binding}" TextWrapping="Wrap" Margin="0,2" />
+              </DataTemplate>
+            </ItemsControl.ItemTemplate>
+          </ItemsControl>
+        </ScrollViewer>
+        <ItemsControl ItemsSource="{Binding Choices}" HorizontalAlignment="Right">
+          <ItemsControl.ItemsPanel>
+            <ItemsPanelTemplate>
+              <StackPanel Orientation="Horizontal" Spacing="10" />
+            </ItemsPanelTemplate>
+          </ItemsControl.ItemsPanel>
+          <ItemsControl.ItemTemplate>
+            <DataTemplate x:DataType="vm:DialogChoice">
+              <Button Classes.primary="{Binding IsPrimary}" Focusable="False"
+                      Command="{Binding $parent[ItemsControl].((vm:DialogViewModel)DataContext).ChooseCommand}"
+                      CommandParameter="{Binding}"
+                      Content="{Binding Label}" />
+            </DataTemplate>
+          </ItemsControl.ItemTemplate>
+        </ItemsControl>
+      </StackPanel>
+    </Border>
+  </Panel>
+</UserControl>

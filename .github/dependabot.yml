@@ -1,0 +1,28 @@
+# Dependabot proposes updates of the NuGet packages and of the GitHub Actions as pull requests.
+#
+# A pull request for a NuGet package changes Directory.Packages.props and the lock files, so the
+# check "Version raised" asks for a higher version: run "scripts/version.sh bump patch" on its
+# branch before merging (DEVELOPMENT.md, section "Version").
+version: 2
+updates:
+  - package-ecosystem: nuget
+    directory: /
+    schedule:
+      interval: weekly
+    groups:
+      # The packages of Avalonia are released together and only work in the same version.
+      avalonia:
+        patterns:
+          - "Avalonia*"
+    ignore:
+      # Pinned on purpose; Directory.Packages.props says why. Updates within the pinned line
+      # are still proposed.
+      - dependency-name: Magick.NET-Q8-AnyCPU
+        versions: [">=15.0.0"]
+      - dependency-name: JsonSchema.Net
+        versions: [">=9.0.0"]
+
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: weekly

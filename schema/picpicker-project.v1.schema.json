@@ -1,0 +1,228 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:picpicker:schema:project:1",
+  "title": "PicPicker project file (format version 1, superseded)",
+  "description": "Complete state of one PicPicker project. The file is named picpicker-project.json and lives in the project's target folder; the target folder itself is not stored but follows from the file's location. Properties not described here are allowed and ignored when reading.",
+  "type": "object",
+  "required": ["format", "version", "name", "allFolder", "createdAt", "modifiedAt", "sources", "names", "images"],
+  "properties": {
+    "format": {
+      "title": "Format marker",
+      "description": "Identifies the file as a PicPicker project file. Always \"picpicker-project\".",
+      "const": "picpicker-project"
+    },
+    "version": {
+      "title": "Format version",
+      "description": "Version of the file format. This schema describes version 1, which the application still reads and upgrades to the current version.",
+      "const": 1
+    },
+    "name": {
+      "title": "Project name",
+      "description": "Name chosen by the user. Shown in the window title and in the list of recent projects. Never translated.",
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 200
+    },
+    "allFolder": {
+      "title": "Folder for \"All\"",
+      "description": "Name of the subfolder that receives the images assigned to \"All\" when finalizing. Fixed when the project is created (\"alle\" or \"all\", depending on the language at that time) and never changed afterwards.",
+      "$ref": "#/$defs/folderName"
+    },
+    "createdAt": {
+      "title": "Creation time",
+      "description": "When the project was created, as an ISO 8601 timestamp in UTC.",
+      "type": "string",
+      "format": "date-time"
+    },
+    "modifiedAt": {
+      "title": "Last modification time",
+      "description": "When the project state last changed, as an ISO 8601 timestamp in UTC.",
+      "type": "string",
+      "format": "date-time"
+    },
+    "sources": {
+      "title": "Source folders",
+      "description": "Folders the images are read from, in the order in which they are shown. IDs must be unique within the project.",
+      "type": "array",
+      "items": { "$ref": "#/$defs/source" }
+    },
+    "names": {
+      "title": "Recipients",
+      "description": "Recipients created by the user. The built-in recipient \"All\" is not listed. IDs must be unique within the project.",
+      "type": "array",
+      "items": { "$ref": "#/$defs/recipient" }
+    },
+    "images": {
+      "title": "Images with state",
+      "description": "Only images that have a decision, an assignment or a copy. Every image found while scanning that is not listed here is open. At most one entry per combination of source and path.",
+      "type": "array",
+      "items": { "$ref": "#/$defs/image" }
+    },
+    "lastPosition": {
+      "title": "Last shown image",
+      "description": "The image that was shown last. If missing, no position is remembered.",
+      "$ref": "#/$defs/imageReference"
+    }
+  },
+  "$defs": {
+    "id": {
+      "title": "Identifier",
+      "description": "Stable identifier that is unique within its list. Letters, digits, hyphen and underscore.",
+      "type": "string",
+      "pattern": "^[A-Za-z0-9_-]{1,32}$"
+    },
+    "relativePath": {
+      "title": "Relative path",
+      "description": "Path relative to a known folder. Always uses \"/\" as separator on every platform, never starts with \"/\" and contains no \"..\" segment.",
+      "type": "string",
+      "minLength": 1,
+      "pattern": "^(?!/)(?!.*(^|/)\\.\\.(/|$))[^\\\\]+$"
+    },
+    "folderName": {
+      "title": "Folder name",
+      "description": "Name of a single folder without any path separator.",
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 40,
+      "pattern": "^[^/\\\\:*?\"<>|]+$"
+    },
+    "source": {
+      "title": "Source folder",
+      "description": "One folder the images are read from.",
+      "type": "object",
+      "required": ["id", "path"],
+      "properties": {
+        "id": {
+          "title": "Source ID",
+          "description": "Stable identifier referenced by images.",
+          "$ref": "#/$defs/id"
+        },
+        "path": {
+          "title": "Folder path",
+          "description": "Absolute path of the folder on the machine the project was last used on.",
+          "type": "string",
+          "minLength": 1
+        },
+        "removed": {
+          "title": "Removed from the project",
+          "description": "True if the user removed this folder from the project. It is no longer scanned; it stays listed so that images referring to it, and their copies, remain attributable. If missing, the folder is active.",
+          "type": "boolean"
+        }
+      }
+    },
+    "recipient": {
+      "title": "Recipient",
+      "description": "A recipient images can be assigned to. Its name becomes a folder name when finalizing.",
+      "type": "object",
+      "required": ["id", "name", "icon"],
+      "properties": {
+        "id": {
+          "title": "Recipient ID",
+          "description": "Stable identifier referenced by assignments. Must not be \"all\".",
+          "$ref": "#/$defs/id",
+          "not": { "const": "all" }
+        },
+        "name": {
+          "title": "Recipient name",
+          "description": "Name chosen by the user. Used as folder name when finalizing.",
+          "$ref": "#/$defs/folderName"
+        },
+        "icon": {
+          "title": "Icon",
+          "description": "Language-neutral identifier of the recipient's icon, for example \"cat\". An unknown identifier is shown with a default icon.",
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 40
+        }
+      }
+    },
+    "imageReference": {
+      "title": "Image reference",
+      "description": "Identifies one image by its source folder and its path within that folder.",
+      "type": "object",
+      "required": ["source", "path"],
+      "properties": {
+        "source": {
+          "title": "Source ID",
+          "description": "ID of the source folder the image belongs to. Must refer to an entry of \"sources\".",
+          "$ref": "#/$defs/id"
+        },
+        "path": {
+          "title": "Image path",
+          "description": "Path of the image relative to its source folder.",
+          "$ref": "#/$defs/relativePath"
+        }
+      }
+    },
+    "image": {
+      "title": "Image state",
+      "description": "Decision, assignment and copies of one image.",
+      "type": "object",
+      "required": ["source", "path"],
+      "properties": {
+        "source": {
+          "title": "Source ID",
+          "description": "ID of the source folder the image belongs to. Must refer to an entry of \"sources\".",
+          "$ref": "#/$defs/id"
+        },
+        "path": {
+          "title": "Image path",
+          "description": "Path of the image relative to its source folder.",
+          "$ref": "#/$defs/relativePath"
+        },
+        "decision": {
+          "title": "Decision",
+          "description": "\"keep\" (thumbs up) or \"reject\" (thumbs down). If missing, the image is open.",
+          "enum": ["keep", "reject"]
+        },
+        "assignedTo": {
+          "title": "Assignment",
+          "description": "ID of the recipient the image is assigned to, or \"all\". If missing, the image has no assignment.",
+          "$ref": "#/$defs/id"
+        },
+        "savedCopy": {
+          "title": "Copy made by \"Save selection\"",
+          "description": "Path of the copy relative to the target folder. Only files listed here count as copied by PicPicker and may be removed again. If missing, no such copy exists.",
+          "$ref": "#/$defs/relativePath"
+        },
+        "finalCopy": {
+          "title": "Copy made by \"Finalize\"",
+          "description": "Path of the copy inside a recipient folder, relative to the target folder. Only files listed here count as copied by PicPicker and may be removed again. If missing, no such copy exists.",
+          "$ref": "#/$defs/relativePath"
+        }
+      }
+    }
+  },
+  "examples": [
+    {
+      "format": "picpicker-project",
+      "version": 1,
+      "name": "Holiday 2026",
+      "allFolder": "all",
+      "createdAt": "2026-12-13T10:15:00Z",
+      "modifiedAt": "2026-12-13T11:02:41Z",
+      "sources": [
+        { "id": "s1", "path": "/home/alex/Pictures/Camera" },
+        { "id": "s2", "path": "/home/alex/Pictures/Phone" },
+        { "id": "s3", "path": "/home/alex/Pictures/Old", "removed": true }
+      ],
+      "names": [
+        { "id": "n1", "name": "Nora", "icon": "cat" },
+        { "id": "n2", "name": "Ben", "icon": "rocket" }
+      ],
+      "images": [
+        {
+          "source": "s1",
+          "path": "day1/IMG_0012.jpg",
+          "decision": "keep",
+          "assignedTo": "n1",
+          "savedCopy": "IMG_0012.jpg",
+          "finalCopy": "Nora/IMG_0012.jpg"
+        },
+        { "source": "s1", "path": "day1/IMG_0013.jpg", "decision": "reject" },
+        { "source": "s2", "path": "IMG_0012.jpg", "decision": "keep", "assignedTo": "all", "savedCopy": "IMG_0012_2.jpg" }
+      ],
+      "lastPosition": { "source": "s1", "path": "day1/IMG_0014.jpg" }
+    }
+  ]
+}

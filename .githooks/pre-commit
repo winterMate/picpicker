@@ -1,0 +1,26 @@
+#!/bin/sh
+# Refuses a commit that would fail in CI for a reason a machine can tell beforehand.
+# Enable once per clone with:
+#   git config core.hooksPath .githooks
+#
+# 1. A change to the application raises its version (Semantic Versioning, see DEVELOPMENT.md,
+#    section "Version").
+# 2. The files to be committed contain nothing that looks like credentials: passwords, tokens,
+#    private keys (scripts/secrets.sh, which runs gitleaks from its container image).
+# 3. If code or build settings are part of the commit: no warnings of compiler, analyzers and
+#    code style, formatting as "dotnet format" leaves it, and the architecture rules hold
+#    (scripts/check.sh). This checks the files as they are in the working folder.
+#
+# "git commit --no-verify" skips all of them, for a commit that is knowingly unfinished.
+set -eu
+
+root="$(git rev-parse --show-toplevel)"
+
+"$root/scripts/version.sh" check --staged
+"$root/scripts/secrets.sh" staged
+
+# Documentation, pictures and the like cannot break the build.
+if git diff --cached --name-only --diff-filter=ACMRD \
+  | grep -Eq '^(src|tests)/|^(Directory\.(Build|Packages)\.props|\.editorconfig|global\.json|nuget\.config|PicPicker\.slnx)$'; then
+  "$root/scripts/check.sh" commit
+fi

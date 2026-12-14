@@ -1,0 +1,19 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:vm="using:PicPicker.App.ViewModels"
+             xmlns:l="using:PicPicker.App.Localization"
+             x:Class="PicPicker.App.Views.BusyView"
+             x:ClassModifier="internal"
+             x:DataType="vm:BusyViewModel">
+  <Panel Background="{StaticResource BackdropBrush}">
+    <Border Classes="card" Width="420" HorizontalAlignment="Center" VerticalAlignment="Center">
+      <StackPanel Spacing="16">
+        <TextBlock Classes="h2" Text="{Binding Title}" TextWrapping="Wrap" />
+        <ProgressBar IsIndeterminate="{Binding IsIndeterminate}" Minimum="0" Maximum="{Binding Total}" Value="{Binding Completed}" />
+        <TextBlock Classes="dim" Text="{Binding Status}" />
+        <Button HorizontalAlignment="Right" Focusable="False" IsVisible="{Binding CanCancel}"
+                Command="{Binding CancelCommand}" Content="{l:T Busy_Cancel}" />
+      </StackPanel>
+    </Border>
+  </Panel>
+</UserControl>
