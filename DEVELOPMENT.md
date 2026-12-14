@@ -80,6 +80,12 @@ is refused. It looks at the files as they are staged. If it finds something, not
 committed and it names the file and the line. A line that only looks like a credential, such
 as a made-up token in a test, is let through with the comment `gitleaks:allow` in that line.
 
+The same setting enables a second hook, `.githooks/commit-msg`. It refuses a commit message
+with the marks a coding agent adds about itself: a `Co-Authored-By` line naming Claude or
+Anthropic, a `Claude-Session` line, a link to a Claude session, or "Generated with Claude
+Code". A session link leads to a private conversation and has no place in a public history.
+Co-authors who are people are not affected.
+
 When a rule is in the way, the order of preference is: change the code; switch the rule off in
 `.editorconfig` with the reason, if it does not fit the project at all; suppress it at the one
 place with `[SuppressMessage]` and a justification, if it is right in general but wrong there.

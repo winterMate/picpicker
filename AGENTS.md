@@ -143,3 +143,6 @@ and an upgrade step in `ProjectFileUpgrade`, because older files are still read.
   there say why. Do not raise them.
 - Code, comments and documentation are in English; only `SPEC.md` and the German texts are not.
 - Text files are checked out with LF on every system (`.gitattributes`).
+- Commit messages carry no attribution or session lines of a coding agent: no `Co-Authored-By`
+  naming Claude or Anthropic, no `Claude-Session`, no link to a session, no "Generated with
+  Claude Code". The hook `.githooks/commit-msg` refuses them.

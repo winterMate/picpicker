@@ -1,0 +1,24 @@
+#!/bin/sh
+# Refuses a commit message that carries the marks a coding agent adds about itself: a
+# "Co-Authored-By" line naming Claude or Anthropic, a "Claude-Session" line, a link to a Claude
+# session, or "Generated with Claude Code". Such a session link leads to a private conversation
+# and has no place in a public history. Co-authors who are people are not affected.
+# Enabled together with the pre-commit hook:
+#   git config core.hooksPath .githooks
+set -eu
+
+message="$1"
+
+# Lines that git itself strips from the message (comments) do not count.
+found="$(grep -v '^#' "$message" | grep -n -i -E \
+  -e '^[[:space:]]*co-authored-by:.*(claude|anthropic)' \
+  -e '^[[:space:]]*claude-session:' \
+  -e 'claude\.ai/code/session' \
+  -e 'generated with .*claude code' || true)"
+
+if [ -n "$found" ]; then
+  echo "The commit message contains attribution or session information of a coding agent:" >&2
+  echo "$found" | sed 's/^/  line /' >&2
+  echo "Nothing was committed. Remove these lines and commit again." >&2
+  exit 1
+fi
