@@ -1,6 +1,7 @@
 using Avalonia.Media;
 using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
+using PicPicker.App.Input;
 using PicPicker.App.Localization;
 using PicPicker.App.Services;
 using PicPicker.Core.Copying;
@@ -33,6 +34,7 @@ internal sealed partial class ReviewViewModel : ViewModelBase, IDisposable
     private readonly IFileManager _fileManager;
     private readonly ImageDisplay _display;
     private readonly CopyWorkflow _copying;
+    private readonly HintMemory _hints;
     private readonly Stack<ImageState> _undoStack = new();
     private ReviewTally _tally = ReviewTally.Empty;
     private string? _viewedRecipientId;
@@ -43,8 +45,9 @@ internal sealed partial class ReviewViewModel : ViewModelBase, IDisposable
     private int _feedbackVersion;
 
     /// <summary>Creates the page for an open project. Call <see cref="LoadImagesAsync"/> to fill it.</summary>
-    public ReviewViewModel(OpenProject project, Localizer texts, IShell shell, IImageLoader imageLoader, IFileManager fileManager)
+    public ReviewViewModel(OpenProject project, Localizer texts, IShell shell, IImageLoader imageLoader, IFileManager fileManager, HintMemory hints)
     {
+        _hints = hints;
         _project = project;
         _texts = texts;
         _shell = shell;
@@ -105,6 +108,20 @@ internal sealed partial class ReviewViewModel : ViewModelBase, IDisposable
     /// <summary>A short note about what just happened, such as the result of saving.</summary>
     [ObservableProperty]
     public partial string StatusText { get; private set; } = string.Empty;
+
+    /// <summary>True while a hint for the first steps is shown below the picture.</summary>
+    public bool IsHintVisible => CurrentHint is not null;
+
+    /// <summary>The hint that fits what is shown right now; empty if there is none.</summary>
+    public string HintText => CurrentHint switch
+    {
+        Hint.Decide => _texts.Text("Hint_Decide"),
+        Hint.Refine => _texts.Text("Hint_Refine"),
+        Hint.Undo => _texts.Format("Hint_Undo", ("undo", ShortcutHelp.WithCommandKey(_texts, "Z"))),
+        Hint.Save => _texts.Text("Hint_Save"),
+        Hint.Finalize => _texts.Text("Hint_Finalize"),
+        _ => string.Empty,
+    };
 
     /// <summary>True while all images are walked through.</summary>
     public bool IsAllMode => Mode == ReviewMode.All;
@@ -382,6 +399,24 @@ internal sealed partial class ReviewViewModel : ViewModelBase, IDisposable
     /// <inheritdoc />
     public void Dispose() => _display.Dispose();
 
+    /// <summary>Puts the hint shown away for good.</summary>
+    [RelayCommand]
+    private void AcknowledgeHint()
+    {
+        if (CurrentHint is { } hint)
+        {
+            MarkHintSeen(hint);
+        }
+    }
+
+    /// <summary>Puts all hints away for good.</summary>
+    [RelayCommand]
+    private void SwitchHintsOff()
+    {
+        _hints.SwitchOff();
+        RaiseHintChanged();
+    }
+
     [RelayCommand]
     private void Keep() => Decide(Decision.Keep);
 
@@ -394,7 +429,16 @@ internal sealed partial class ReviewViewModel : ViewModelBase, IDisposable
 
     /// <summary>Goes back to the previous image; from the overview, back to the image it was opened on.</summary>
     [RelayCommand]
-    private void Previous() => MoveTo(_isOverviewRequested ? _index : _index - 1);
+    private void Previous()
+    {
+        if (CurrentHint == Hint.Undo)
+        {
+            // Going back is one of the two ways the hint names, so it has done its job.
+            MarkHintSeen(Hint.Undo);
+        }
+
+        MoveTo(_isOverviewRequested ? _index : _index - 1);
+    }
 
     /// <summary>Shows the overview in place of the picture. The pass stays where it is, to be continued later.</summary>
     [RelayCommand]
@@ -534,6 +578,7 @@ internal sealed partial class ReviewViewModel : ViewModelBase, IDisposable
         }
 
         _project.Project.RestoreState(earlier);
+        MarkHintSeen(Hint.Undo);
 
         var index = IndexOf(_sequence, earlier.Key);
         MoveTo(index < _sequence.Count ? index : _index);
@@ -553,13 +598,20 @@ internal sealed partial class ReviewViewModel : ViewModelBase, IDisposable
             return;
         }
 
+        MarkHintSeen(Hint.Save);
         await ShowReportAsync(await _copying.SaveSelectionAsync(), "Status_SelectionSaved");
     }
 
     [RelayCommand]
     private async Task FinalizeAsync()
     {
-        if (!RequiresProject() && await _copying.FinalizeAsync() is { } report)
+        if (RequiresProject())
+        {
+            return;
+        }
+
+        MarkHintSeen(Hint.Finalize);
+        if (await _copying.FinalizeAsync() is { } report)
         {
             await ShowReportAsync(report, "Status_Finalized");
         }
@@ -603,6 +655,58 @@ internal sealed partial class ReviewViewModel : ViewModelBase, IDisposable
     private ImageState? CurrentState => Current is { } current ? _project.Project.Snapshot.StateOf(current.Key) : null;
 
     /// <summary>
+    /// The first hint that fits what is shown and that the user has not dealt with; null if there
+    /// is none. The preview has no hints: its first decision leads to creating a project.
+    /// </summary>
+    private Hint? CurrentHint
+    {
+        get
+        {
+            if (IsPreview)
+            {
+                return null;
+            }
+
+            foreach (var hint in Enum.GetValues<Hint>())
+            {
+                if (_hints.IsWanted(hint) && IsFitting(hint))
+                {
+                    return hint;
+                }
+            }
+
+            return null;
+        }
+    }
+
+    /// <summary>True if the hint says something about what is on screen right now.</summary>
+    private bool IsFitting(Hint hint)
+    {
+        return hint switch
+        {
+            Hint.Decide => IsSelectStepActive && IsImageShown,
+            Hint.Refine => IsRefineStepActive && IsImageShown,
+            Hint.Undo => CanDecide && _undoStack.Count > 0,
+            Hint.Save => IsOverviewVisible && HasPendingChanges,
+            Hint.Finalize => IsOverviewVisible && IsAssignMode && AssignedCount > 0,
+            _ => false,
+        };
+    }
+
+    /// <summary>The user has acknowledged the hint or done what it describes; it is not shown again.</summary>
+    private void MarkHintSeen(Hint hint)
+    {
+        _hints.MarkSeen(hint);
+        RaiseHintChanged();
+    }
+
+    private void RaiseHintChanged()
+    {
+        OnPropertyChanged(nameof(IsHintVisible));
+        OnPropertyChanged(nameof(HintText));
+    }
+
+    /// <summary>
     /// In the preview nothing can be decided, saved or assigned: there is no project to hold it.
     /// Asks for one instead and returns true, so that the caller leaves the action to be repeated
     /// once the project exists. Returns false if a project is open.
@@ -627,6 +731,7 @@ internal sealed partial class ReviewViewModel : ViewModelBase, IDisposable
 
         _undoStack.Push(state);
         _project.Project.SetDecision(state.Key, decision);
+        MarkHintSeen(IsRefineMode ? Hint.Refine : Hint.Decide);
         FlashFeedbackAsync(decision).Forget(_shell.ReportUnexpected);
         MoveTo(_index + 1);
     }

@@ -86,14 +86,18 @@ public class ErrorHandlingTests
             WindowWidth = 1200,
             WindowHeight = 800,
             IsWindowMaximized = true,
+            IsIntroductionSeen = true,
+            AreHintsOff = true,
+            SeenHints = ["Decide", "Save"],
             RecentProjects = [new RecentProject("/pictures/picpicker-project.json", "Urlaub", FixedClock.Default.GetUtcNow(), 3, 2, 1)],
         };
 
         store.Save(settings);
         var read = store.Load();
 
-        Assert.Equal(settings with { RecentProjects = [] }, read with { RecentProjects = [] });
+        Assert.Equal(settings with { RecentProjects = [], SeenHints = [] }, read with { RecentProjects = [], SeenHints = [] });
         Assert.Equal(settings.RecentProjects, read.RecentProjects);
+        Assert.Equal(settings.SeenHints, read.SeenHints);
         Assert.Contains("\"recentProjects\"", File.ReadAllText(folder.PathOf("settings/settings.json")), StringComparison.Ordinal);
     }
 }

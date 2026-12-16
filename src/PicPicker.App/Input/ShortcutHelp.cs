@@ -7,11 +7,17 @@ internal static class ShortcutHelp
 {
     private const string MacCommandKey = "⌘";
 
+    /// <summary>Returns the key as it is pressed together with the command key of the system, such as "Ctrl + Z".</summary>
+    public static string WithCommandKey(Localizer texts, string key)
+    {
+        return (OperatingSystem.IsMacOS() ? MacCommandKey : texts.Text("Key_Control")) + " + " + key;
+    }
+
     /// <summary>Returns all shortcuts with their descriptions in the current language.</summary>
     public static IReadOnlyList<ShortcutHelpItem> Build(Localizer texts)
     {
         var or = $" {texts.Text("Key_Or")} ";
-        var command = (OperatingSystem.IsMacOS() ? MacCommandKey : texts.Text("Key_Control")) + " + ";
+        var command = WithCommandKey(texts, string.Empty);
 
         return
         [

@@ -127,7 +127,7 @@
   </UserControl.Styles>
 
   <Panel>
-    <Grid RowDefinitions="Auto,Auto,*,Auto,Auto" Background="{StaticResource SurfaceBrush}">
+    <Grid RowDefinitions="Auto,Auto,*,Auto,Auto,Auto" Background="{StaticResource SurfaceBrush}">
 
       <!-- The steps: overview, selecting, refining, assigning names. Saving is always at hand. -->
       <Border Grid.Row="0" Classes="bar" Padding="16,10,16,4">
@@ -379,8 +379,19 @@
         </ScrollViewer>
       </Panel>
 
+      <!-- A hint for the first steps. It lies below the picture, never on it, and asks for nothing. -->
+      <Border Grid.Row="3" Background="{StaticResource HintBrush}" BorderBrush="{StaticResource HintBorderBrush}"
+              BorderThickness="0,1,0,0" Padding="16,8" IsVisible="{Binding IsHintVisible}">
+        <Grid ColumnDefinitions="Auto,*,Auto,Auto">
+          <TextBlock Text="{l:T Hint_Label}" FontWeight="SemiBold" VerticalAlignment="Center" Margin="0,0,10,0" />
+          <TextBlock Grid.Column="1" Text="{Binding HintText}" TextWrapping="Wrap" VerticalAlignment="Center" />
+          <Button Grid.Column="2" Margin="16,0,0,0" Command="{Binding AcknowledgeHintCommand}" Content="{l:T Hint_GotIt}" />
+          <Button Grid.Column="3" Margin="8,0,0,0" Background="Transparent" Command="{Binding SwitchHintsOffCommand}" Content="{l:T Hint_NoMore}" />
+        </Grid>
+      </Border>
+
       <!-- Names to assign to; only while assigning -->
-      <Border Grid.Row="3" Classes="bar" IsVisible="{Binding IsAssignStepActive}">
+      <Border Grid.Row="4" Classes="bar" IsVisible="{Binding IsAssignStepActive}">
         <StackPanel Spacing="4">
           <StackPanel Orientation="Horizontal" HorizontalAlignment="Center">
             <ItemsControl ItemsSource="{Binding RecipientChoices}">
@@ -420,7 +431,7 @@
       </Border>
 
       <!-- The actions: always in the same place -->
-      <Border Grid.Row="4" Classes="bar" Padding="16,10,16,14">
+      <Border Grid.Row="5" Classes="bar" Padding="16,10,16,14">
         <StackPanel Spacing="8">
           <TextBlock Classes="dim" Text="{Binding StatusText}" HorizontalAlignment="Center"
                      IsVisible="{Binding StatusText, Converter={x:Static StringConverters.IsNotNullOrEmpty}}" />

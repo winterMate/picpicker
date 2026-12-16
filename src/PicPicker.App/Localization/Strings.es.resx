@@ -611,4 +611,52 @@
   <data name="Overview_Assign" xml:space="preserve">
     <value>Asignar</value>
   </data>
+  <data name="Menu_Introduction" xml:space="preserve">
+    <value>Introducción</value>
+  </data>
+  <data name="Intro_Title" xml:space="preserve">
+    <value>Te damos la bienvenida a PicPicker</value>
+  </data>
+  <data name="Intro_Lead" xml:space="preserve">
+    <value>Tres pasos llevan de muchas imágenes a las mejores. Los originales no se tocan: PicPicker solo copia.</value>
+  </data>
+  <data name="Intro_Select" xml:space="preserve">
+    <value>Mire cada imagen una vez y decida: conservarla o descartarla. Cada decisión se puede deshacer.</value>
+  </data>
+  <data name="Intro_Refine" xml:space="preserve">
+    <value>Repase las imágenes conservadas y retire las más flojas. «Guardar selección» copia después las imágenes conservadas en la carpeta de destino.</value>
+  </data>
+  <data name="Intro_Assign" xml:space="preserve">
+    <value>Reparta las imágenes conservadas en álbumes, por ejemplo uno por persona. «Finalizar» crea una carpeta por cada álbum.</value>
+  </data>
+  <data name="Intro_Footnote" xml:space="preserve">
+    <value>Unos breves consejos acompañan los primeros pasos. Esta introducción está en el menú «Ayuda»; al abrirla desde allí vuelven también los consejos.</value>
+  </data>
+  <data name="Intro_Start" xml:space="preserve">
+    <value>Empezar</value>
+  </data>
+  <data name="Hint_Label" xml:space="preserve">
+    <value>Consejo:</value>
+  </data>
+  <data name="Hint_Decide" xml:space="preserve">
+    <value>↑ conserva la imagen, ↓ la descarta. No se copia nada hasta elegir «Guardar selección».</value>
+  </data>
+  <data name="Hint_Refine" xml:space="preserve">
+    <value>Aquí solo aparecen las imágenes conservadas. ↓ quita una imagen de la selección, V vuelve a todas las imágenes.</value>
+  </data>
+  <data name="Hint_Undo" xml:space="preserve">
+    <value>¿Ha cambiado de opinión? {undo} deshace la última decisión, ← vuelve a la imagen anterior.</value>
+  </data>
+  <data name="Hint_Save" xml:space="preserve">
+    <value>«Guardar selección» copia las imágenes conservadas en la carpeta de destino. Los originales se quedan donde están.</value>
+  </data>
+  <data name="Hint_Finalize" xml:space="preserve">
+    <value>«Finalizar» crea en la carpeta de destino una carpeta por cada álbum y copia en ella sus imágenes.</value>
+  </data>
+  <data name="Hint_GotIt" xml:space="preserve">
+    <value>Entendido</value>
+  </data>
+  <data name="Hint_NoMore" xml:space="preserve">
+    <value>No mostrar más consejos</value>
+  </data>
 </root>

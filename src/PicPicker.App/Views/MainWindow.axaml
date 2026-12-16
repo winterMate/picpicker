@@ -47,6 +47,7 @@
           </MenuItem.ItemContainerTheme>
         </MenuItem>
         <MenuItem Header="{l:T Menu_Help}">
+          <MenuItem Header="{l:T Menu_Introduction}" Command="{Binding ShowIntroductionCommand}" />
           <MenuItem Header="{l:T Menu_Shortcuts}" Command="{Binding ShowShortcutsCommand}" />
           <Separator />
           <!-- Only shows the version; there is nothing to do with it. -->
@@ -56,6 +57,9 @@
 
       <ContentControl Content="{Binding CurrentPage}" />
     </DockPanel>
+
+    <!-- The introduction of the first start -->
+    <ContentControl Content="{Binding Introduction}" />
 
     <!-- Overview of shortcuts -->
     <Panel Background="{StaticResource BackdropBrush}" IsVisible="{Binding IsShortcutHelpVisible}">

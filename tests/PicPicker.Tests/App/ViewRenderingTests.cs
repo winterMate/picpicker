@@ -53,6 +53,12 @@ public class ViewRenderingTests
         var window = new MainWindow { DataContext = viewModel };
         window.Show();
 
+        // The introduction of the first start
+        viewModel.ShowIntroductionCommand.Execute(null);
+        await CaptureAsync(window, "00-introduction");
+        viewModel.Handle(new Shortcut(ShortcutAction.Escape));
+        Assert.Null(viewModel.Introduction);
+
         // New project
         var creating = viewModel.NewProjectCommand.ExecuteAsync(null);
         var setup = Assert.IsType<ProjectSetupViewModel>(viewModel.CurrentPage);

@@ -28,6 +28,7 @@ internal sealed partial class MainWindowViewModel : ViewModelBase
     private readonly Localizer _texts;
     private readonly ErrorTexts _errorTexts;
     private readonly ShellOverlays _shell;
+    private readonly HintMemory _hints;
 
     private AppSettings _settings;
     private ReviewViewModel? _review;
@@ -40,6 +41,8 @@ internal sealed partial class MainWindowViewModel : ViewModelBase
         _texts = texts;
         _errorTexts = new ErrorTexts(texts);
         _settings = services.Settings.Load();
+        _hints = new HintMemory(_settings.SeenHints, _settings.AreHintsOff);
+        _hints.Changed += (_, _) => UpdateSettings(_settings with { SeenHints = _hints.SeenNames, AreHintsOff = _hints.IsOff });
         _shell = new ShellOverlays(texts, services.ErrorLog);
         _shell.PropertyChanged += (_, change) =>
         {
@@ -67,6 +70,10 @@ internal sealed partial class MainWindowViewModel : ViewModelBase
     /// <summary>True while the overview of shortcuts is shown.</summary>
     [ObservableProperty]
     public partial bool IsShortcutHelpVisible { get; set; }
+
+    /// <summary>The introduction while it is shown; null otherwise.</summary>
+    [ObservableProperty]
+    public partial IntroductionViewModel? Introduction { get; private set; }
 
     /// <summary>True while the window fills the screen.</summary>
     [ObservableProperty]
@@ -115,8 +122,9 @@ internal sealed partial class MainWindowViewModel : ViewModelBase
 
     /// <summary>
     /// Shows the first page. Without an argument that is the start page, or straight the page for
-    /// a new project if no project is known yet. With a path as argument it is the project stored
-    /// there, or else a preview of the images in that folder (for a file: the folder it lies in).
+    /// a new project if no project is known yet; on the very first start the introduction lies on
+    /// top of it. With a path as argument it is the project stored there, or else a preview of the
+    /// images in that folder (for a file: the folder it lies in).
     /// </summary>
     public async Task StartAsync(string? pathArgument)
     {
@@ -124,6 +132,12 @@ internal sealed partial class MainWindowViewModel : ViewModelBase
 
         if (pathArgument is null)
         {
+            if (!_settings.IsIntroductionSeen)
+            {
+                // Whoever starts with a path wants to see those pictures; the introduction waits for a plain start.
+                PresentIntroductionAsync().Forget(ReportUnexpected);
+            }
+
             if (_settings.RecentProjects.Count == 0)
             {
                 await NewProjectAsync();
@@ -185,6 +199,12 @@ internal sealed partial class MainWindowViewModel : ViewModelBase
             return false;
         }
 
+        if (Introduction is { } introduction && shortcut.Action == ShortcutAction.Confirm)
+        {
+            introduction.CloseCommand.Execute(null);
+            return true;
+        }
+
         return HandleGlobally(shortcut.Action) || (IsReviewing && !IsOverlayOpen && ShortcutRouting.HandleInReview(_review!, shortcut));
     }
 
@@ -204,7 +224,7 @@ internal sealed partial class MainWindowViewModel : ViewModelBase
         RefreshTexts();
     }
 
-    private bool IsOverlayOpen => IsShortcutHelpVisible || _review?.RecipientsEditor is not null;
+    private bool IsOverlayOpen => IsShortcutHelpVisible || Introduction is not null || _review?.RecipientsEditor is not null;
 
     [RelayCommand]
     private async Task NewProjectAsync()
@@ -388,6 +408,35 @@ internal sealed partial class MainWindowViewModel : ViewModelBase
     [RelayCommand]
     private void HideShortcuts() => IsShortcutHelpVisible = false;
 
+    /// <summary>
+    /// Shows the introduction because the user asked for it. Whoever reads it again starts over,
+    /// so the hints come back as well; there is no other place to switch them on again.
+    /// </summary>
+    [RelayCommand]
+    private void ShowIntroduction()
+    {
+        _hints.Restart();
+        PresentIntroductionAsync().Forget(ReportUnexpected);
+    }
+
+    private async Task PresentIntroductionAsync()
+    {
+        if (Introduction is not null)
+        {
+            return;
+        }
+
+        var introduction = new IntroductionViewModel();
+        Introduction = introduction;
+        await introduction.Closed;
+        Introduction = null;
+
+        if (!_settings.IsIntroductionSeen)
+        {
+            UpdateSettings(_settings with { IsIntroductionSeen = true });
+        }
+    }
+
     [RelayCommand]
     private void Quit() => CloseRequested?.Invoke(this, EventArgs.Empty);
 
@@ -450,6 +499,10 @@ internal sealed partial class MainWindowViewModel : ViewModelBase
         {
             IsShortcutHelpVisible = false;
         }
+        else if (Introduction is { } introduction)
+        {
+            introduction.CloseCommand.Execute(null);
+        }
         else if (_review?.RecipientsEditor is { } editor)
         {
             editor.CloseCommand.Execute(null);
@@ -506,7 +559,7 @@ internal sealed partial class MainWindowViewModel : ViewModelBase
     /// </summary>
     private async Task<bool> ShowProjectAsync(OpenProject project)
     {
-        var review = new ReviewViewModel(project, _texts, _shell, _services.ImageLoader, _services.FileManager);
+        var review = new ReviewViewModel(project, _texts, _shell, _services.ImageLoader, _services.FileManager, _hints);
         review.EditSourceFoldersRequested += (_, _) => EditSourceFoldersCommand.Execute(null);
         review.ProjectRequired += (_, wanted) => CreateProjectFromPreviewAsync(review, wanted).Forget(ReportUnexpected);
 

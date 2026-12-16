@@ -12,7 +12,7 @@ Der gesamte Stand eines Projekts (Quellordner, Entscheidungen, Alben, Zuordnunge
 - **Rein lokal:** Keine Netzwerkzugriffe, keine Cloud, kein Konto.
 - **Originale bleiben unangetastet:** Quelldateien werden nie verschoben, umbenannt, verändert oder gelöscht. Es wird ausschließlich kopiert.
 - **Einfach, eindeutig, schnell:** Oberfläche und Steuerung sind darauf ausgerichtet, die Auswahl so schnell und mühelos wie möglich zu treffen. Jede Entscheidung ist mit einem einzigen Tastendruck möglich. Im Zweifel hat Einfachheit Vorrang vor zusätzlichen Funktionen (Einzelheiten in Abschnitt 5.1).
-- **Projektdatei als einzige Wahrheit:** Alles, was zum Fortsetzen eines Projekts nötig ist, steht in der Projektdatei. Außerhalb davon merkt sich die Anwendung nur Komforteinstellungen (zuletzt geöffnete Projekte, Fenstergröße).
+- **Projektdatei als einzige Wahrheit:** Alles, was zum Fortsetzen eines Projekts nötig ist, steht in der Projektdatei. Außerhalb davon merkt sich die Anwendung nur Komforteinstellungen (zuletzt geöffnete Projekte, Fenstergröße, ob Einführung und Hinweise schon gezeigt wurden).
 
 ## 3. Begriffe
 
@@ -134,6 +134,13 @@ Der gesamte Stand eines Projekts (Quellordner, Entscheidungen, Alben, Zuordnunge
 - **F49** Sobald der Nutzer etwas tut, das einen Projektstand braucht – Behalten, Verwerfen, Verfeinern, Auswahl speichern, Alben zuordnen oder verwalten, ein Album wählen oder entfernen, Finalisieren, Quellordner bearbeiten, Zielordner öffnen –, erscheint die Seite „Neues Projekt“ mit einem erklärenden Hinweis. Der Quellordner ist bereits eingetragen; anzugeben sind nur Zielordner und Projektname (der Name folgt wie in F2 dem Zielordner). Das gilt ausnahmslos für jede solche Interaktion und unabhängig vom Weg: Schaltfläche, Menü oder Tastenkürzel. Reines Ansehen – Blättern, Vollbild, Tastenkürzel-Übersicht, Sprache wechseln – fragt nie nach einem Projekt.
 - **F50** Nach dem Bestätigen wird das Projekt angelegt und geöffnet. Die Anzeige steht beim selben Bild wie zuvor; war der Auslöser eine Entscheidung (Behalten oder Verwerfen), wird sie für dieses Bild sofort ausgeführt, und es geht wie gewohnt zum nächsten Bild. Bei „Abbrechen“ kehrt die Anzeige unverändert zum selben Bild der Schnellansicht zurück. Enthält der gewählte Zielordner bereits ein Projekt, wird nach F3 dieses geöffnet; die auslösende Aktion verfällt dann.
 
+### 4.11 Einführung und Hinweise
+
+- **F51** Beim ersten Start ohne Pfadargument liegt über dem Fenster eine **Einführung**: eine Karte, die die drei Schritte „1 · Auswählen“, „2 · Verfeinern“ und „3 · Alben zuordnen“ mit ihren wichtigsten Tasten nennt und sagt, dass die Originale unangetastet bleiben. Sie schließt mit ihrer Schaltfläche, `Enter` oder `Esc`; darunter steht, was der Start ohnehin zeigt (F1). Einmal geschlossen, erscheint sie nicht mehr von selbst.
+- **F52** Die Einführung lässt sich jederzeit über das Menü „Hilfe“ erneut öffnen. Das setzt auch die Hinweise (F53) zurück: Sie erscheinen wieder wie beim ersten Start.
+- **F53** In einem Projekt begleiten **Hinweise** die ersten Schritte. Ein Hinweis ist eine Zeile unter dem Bild, die das Bild nie überdeckt, keine Eingabe verlangt und die Bedienung nicht verändert. Es erscheint höchstens ein Hinweis zugleich, und nur der, der zum Angezeigten passt: zum Entscheiden (beim Auswählen), zum Verfeinern (im Verfeinern-Durchgang), zum Zurücknehmen (sobald es eine Entscheidung zurückzunehmen gibt), zu „Auswahl speichern“ (in der Übersicht mit ungespeicherten Änderungen) und zu „Finalisieren“ (in der Übersicht nach dem Zuordnen). In der Schnellansicht (F48) gibt es keine Hinweise.
+- **F54** Ein Hinweis verschwindet dauerhaft, sobald der Nutzer ihn mit „Verstanden“ bestätigt oder das Beschriebene getan hat. „Keine Hinweise mehr“ blendet alle Hinweise dauerhaft aus. Beides gilt für die Anwendung, nicht für ein einzelnes Projekt, und steht deshalb in den Einstellungen, nicht in der Projektdatei.
+
 ## 5. Bedienung
 
 ### 5.1 Gestaltungsgrundsätze
@@ -149,8 +156,8 @@ Leitlinie für Oberfläche und Steuerung: möglichst einfach und eindeutig, dami
 - **U7 Sofortige, eindeutige Rückmeldung:** Jede Eingabe zeigt innerhalb von 100 ms sichtbar Wirkung. Der Status des angezeigten Bildes ist auf einen Blick erkennbar, ohne Text lesen zu müssen (F17).
 - **U8 Alles ist umkehrbar:** Jede Entscheidung und Zuordnung lässt sich rückgängig machen oder ändern (F18, `Strg/Cmd + Z`). Weil bis „Auswahl speichern“ nichts kopiert wird, kann man ohne Sorge schnell entscheiden.
 - **U9 Immer klar, wo man ist:** Der aktive Schritt (Übersicht, Auswählen, Verfeinern, Alben zuordnen) ist in der Schrittleiste jederzeit deutlich hervorgehoben, ebenso sind Position und Fortschritt sichtbar. Es gibt immer genau einen erkennbaren nächsten Schritt; die Übersicht nennt ihn.
-- **U10 Selbsterklärend:** Die Tastenkürzel stehen an den zugehörigen Schaltflächen. Eine Übersicht aller Kürzel ist mit `?` erreichbar. Beschriftungen verwenden durchgehend die Begriffe aus Abschnitt 3. Eine Anleitung ist zum Bedienen nicht nötig.
-- **U11 Kurzer Weg zum ersten Bild:** Ein neues Projekt verlangt nur Quellordner und Zielordner; alles Weitere hat Vorgaben. Vom Programmstart bis zur ersten Entscheidung sind es beim neuen Projekt höchstens drei Schritte, beim Fortsetzen eines Projekts einer.
+- **U10 Selbsterklärend:** Die Tastenkürzel stehen an den zugehörigen Schaltflächen. Eine Übersicht aller Kürzel ist mit `?` erreichbar. Beschriftungen verwenden durchgehend die Begriffe aus Abschnitt 3. Eine Anleitung ist zum Bedienen nicht nötig; Einführung und Hinweise (F51–F54) erleichtern den Einstieg, sind aber keine Voraussetzung.
+- **U11 Kurzer Weg zum ersten Bild:** Ein neues Projekt verlangt nur Quellordner und Zielordner; alles Weitere hat Vorgaben. Vom Programmstart bis zur ersten Entscheidung sind es beim neuen Projekt höchstens drei Schritte, beim Fortsetzen eines Projekts einer. Nur beim allerersten Start kommt das Schließen der Einführung (F51) hinzu.
 - **U12 Keine Einstellungen ohne Not:** Die Anwendung verhält sich ohne Konfiguration sinnvoll. Es gibt keinen Einstellungsdialog in Version 1; die einzige Wahl, die Sprache, liegt im Menü (I2).
 
 ### 5.2 Tasten und Schaltflächen
@@ -181,10 +188,12 @@ Leitlinie für Oberfläche und Steuerung: möglichst einfach und eindeutig, dami
 | Sprache umstellen | – | Menü „Sprache“ |
 | Vollbild ein/aus | `F` | – |
 | Übersicht der Tastenkürzel | `?` | Menü „Hilfe“ |
+| Einführung erneut anzeigen | – | Menü „Hilfe“ |
+| Hinweis bestätigen / alle Hinweise ausblenden | – | Schaltflächen „Verstanden“ / „Keine Hinweise mehr“ |
 | Version der Anwendung ablesen | – | Menü „Hilfe“ / Startbildschirm |
 | Beenden | `Esc` / `Q` | Fenster schließen |
 
-`Esc` verlässt zunächst das Vollbild bzw. schließt, was obenauf liegt (Tastenkürzel-Übersicht, Albenverwaltung, Projektanlage); in einer Rückfrage wählt `Esc` „Abbrechen“ und `Enter` die hervorgehobene Antwort. Tastenkürzel ohne Zusatztaste gelten nur, solange kein Texteingabefeld den Fokus hat.
+`Esc` verlässt zunächst das Vollbild bzw. schließt, was obenauf liegt (Tastenkürzel-Übersicht, Einführung, Albenverwaltung, Projektanlage); in einer Rückfrage wählt `Esc` „Abbrechen“ und `Enter` die hervorgehobene Antwort. Tastenkürzel ohne Zusatztaste gelten nur, solange kein Texteingabefeld den Fokus hat.
 
 Nach jeder Entscheidung erscheint eine kurze visuelle Rückmeldung (grün für behalten, rot für verwerfen).
 
@@ -371,6 +380,7 @@ Der Code folgt anerkannten Best Practices der Softwareentwicklung. Oberstes Ziel
 15. Eine Projektdatei, die dem Schema widerspricht (z. B. `decision` mit unbekanntem Wert oder fehlendes `sources`), wird beim Öffnen mit einer Meldung abgelehnt und bleibt unverändert.
 16. Ein vollständiger Durchlauf – alle Bilder entscheiden, verfeinern, Auswahl speichern – gelingt ausschließlich mit der Tastatur und ebenso ausschließlich mit der Maus. Beim Entscheiden und Blättern erscheint dabei kein Dialog.
 17. Eine Person, die die Anwendung nicht kennt, legt ohne Anleitung ein Projekt an und trifft die ersten Entscheidungen; die Tastenkürzel sind an den Schaltflächen ablesbar.
+17a. Beim ersten Start liegt die Einführung über dem Fenster; nach dem Schließen erscheint sie bei weiteren Starts nicht mehr, lässt sich aber über das Menü „Hilfe“ öffnen. Im ersten Projekt steht unter dem Bild der Hinweis zum Entscheiden; nach der ersten Entscheidung ist er verschwunden und kommt auch nach einem Neustart nicht wieder. Nach „Keine Hinweise mehr“ erscheint kein Hinweis mehr, bis die Einführung erneut geöffnet wird.
 18. Die Oberfläche lässt sich im laufenden Betrieb zwischen den ausgelieferten Sprachen umstellen; danach erscheint kein Text mehr in einer anderen Sprache, und das geöffnete Projekt bleibt unverändert geöffnet.
 19. Ein auf Deutsch angelegtes und finalisiertes Projekt lässt sich mit englischer Oberfläche öffnen und erneut finalisieren, ohne dass sich im Zielordner etwas ändert; insbesondere entsteht kein zweiter Ordner für „Alle“.
 20. Nach Hinzufügen einer weiteren Sprachdatei erscheint die Sprache im Menü, ohne dass Programmcode geändert wurde; fehlende Texte erscheinen auf Englisch.

@@ -728,7 +728,7 @@ public class ReviewViewModelTests
         Directory.Delete(fixture.Camera);
         var shell = new FakeShell();
         var project = await fixture.CreateAsync();
-        var review = new ReviewViewModel(project, new Localizer(), shell, new FakeImageLoader(), new FakeFileManager());
+        var review = new ReviewViewModel(project, new Localizer(), shell, new FakeImageLoader(), new FakeFileManager(), new HintMemory());
 
         await review.LoadImagesAsync();
 
@@ -743,7 +743,7 @@ public class ReviewViewModelTests
         fixture.Folder.CreateFile("camera/a.jpg");
         var project = await fixture.CreateAsync();
         var shell = new FakeShell { OnBusy = busy => busy.CancelCommand.Execute(null) };
-        var review = new ReviewViewModel(project, new Localizer(), shell, new FakeImageLoader(), new FakeFileManager());
+        var review = new ReviewViewModel(project, new Localizer(), shell, new FakeImageLoader(), new FakeFileManager(), new HintMemory());
 
         var wasRead = await review.LoadImagesAsync();
 
@@ -761,7 +761,7 @@ public class ReviewViewModelTests
         var project = await fixture.CreateAsync();
         var shell = new FakeShell();
         var loader = new FakeImageLoader { Failure = new InvalidOperationException("The decoder broke.") };
-        var review = new ReviewViewModel(project, new Localizer(), shell, loader, new FakeFileManager());
+        var review = new ReviewViewModel(project, new Localizer(), shell, loader, new FakeFileManager(), new HintMemory());
 
         await review.LoadImagesAsync();
         await Wait.UntilAsync(() => shell.UnexpectedFailures.Count > 0, "the failure to be reported");
@@ -796,7 +796,7 @@ public class ReviewViewModelTests
         }
 
         var project = await fixture.CreateAsync();
-        var review = new ReviewViewModel(project, new Localizer(), shell, new FakeImageLoader(), new FakeFileManager());
+        var review = new ReviewViewModel(project, new Localizer(), shell, new FakeImageLoader(), new FakeFileManager(), new HintMemory());
         await review.LoadImagesAsync();
         return review;
     }
@@ -817,7 +817,7 @@ public class ReviewViewModelTests
     private static async Task<ReviewViewModel> OpenReviewAsync(ProjectFixture fixture)
     {
         var project = await fixture.ReopenAsync();
-        var review = new ReviewViewModel(project, new Localizer(), new FakeShell(), new FakeImageLoader(), new FakeFileManager());
+        var review = new ReviewViewModel(project, new Localizer(), new FakeShell(), new FakeImageLoader(), new FakeFileManager(), new HintMemory());
         await review.LoadImagesAsync();
         return review;
     }

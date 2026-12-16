@@ -53,6 +53,11 @@ just look through it; it asks for a project as soon as you keep or reject someth
 
 Above the picture are the three steps. You can switch between them at any time.
 
+The first time you start PicPicker, a short introduction shows these steps, and hints below
+the picture accompany your first decisions. A hint goes away once you have done what it
+describes or chosen "Got it"; "No more hints" switches them all off. "Help" → "Introduction"
+shows the introduction again and brings the hints back.
+
 ### 1 · Select
 
 Go through all pictures and decide: thumbs up keeps a picture, thumbs down rejects it. Use the

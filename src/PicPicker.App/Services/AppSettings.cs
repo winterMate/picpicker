@@ -20,4 +20,13 @@ internal sealed record AppSettings
 
     /// <summary>True if the window was maximized when the application was last closed.</summary>
     public bool IsWindowMaximized { get; init; }
+
+    /// <summary>True once the introduction was shown and closed, so that it does not come up by itself again.</summary>
+    public bool IsIntroductionSeen { get; init; }
+
+    /// <summary>Names of the hints the user has dealt with; they are not shown again.</summary>
+    public IReadOnlyList<string> SeenHints { get; init; } = [];
+
+    /// <summary>True if the user asked for no more hints.</summary>
+    public bool AreHintsOff { get; init; }
 }

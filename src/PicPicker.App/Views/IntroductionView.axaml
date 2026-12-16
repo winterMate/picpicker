@@ -1,0 +1,80 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:vm="using:PicPicker.App.ViewModels"
+             xmlns:l="using:PicPicker.App.Localization"
+             x:Class="PicPicker.App.Views.IntroductionView"
+             x:ClassModifier="internal"
+             x:DataType="vm:IntroductionViewModel">
+  <UserControl.Styles>
+    <!-- One of the three steps, side by side. -->
+    <Style Selector="Border.step">
+      <Setter Property="Background" Value="{StaticResource SurfaceBrush}" />
+      <Setter Property="BorderBrush" Value="{StaticResource CardBorderBrush}" />
+      <Setter Property="BorderThickness" Value="1" />
+      <Setter Property="CornerRadius" Value="8" />
+      <Setter Property="Padding" Value="18" />
+    </Style>
+    <!-- The keys of a step stand at its lower edge, so that they line up across the steps. -->
+    <Style Selector="StackPanel.keys">
+      <Setter Property="DockPanel.Dock" Value="Bottom" />
+      <Setter Property="Orientation" Value="Horizontal" />
+      <Setter Property="Spacing" Value="6" />
+      <Setter Property="Margin" Value="0,14,0,0" />
+    </Style>
+  </UserControl.Styles>
+
+  <Panel Background="{StaticResource BackdropBrush}">
+    <Border Classes="card" MaxWidth="900" Margin="24" HorizontalAlignment="Center" VerticalAlignment="Center">
+      <StackPanel Spacing="22">
+        <StackPanel Spacing="8">
+          <TextBlock Classes="h1" Text="{l:T Intro_Title}" TextWrapping="Wrap" />
+          <TextBlock FontSize="15" Text="{l:T Intro_Lead}" TextWrapping="Wrap" />
+        </StackPanel>
+
+        <Grid ColumnDefinitions="*,14,*,14,*">
+          <Border Classes="step">
+            <DockPanel>
+              <StackPanel Classes="keys">
+                <Border Classes="key"><TextBlock Text="↑" /></Border>
+                <Border Classes="key"><TextBlock Text="↓" /></Border>
+              </StackPanel>
+              <StackPanel Spacing="8">
+                <TextBlock Classes="h2" Text="{l:T Step_Select}" TextWrapping="Wrap" />
+                <TextBlock Text="{l:T Intro_Select}" TextWrapping="Wrap" />
+              </StackPanel>
+            </DockPanel>
+          </Border>
+          <Border Grid.Column="2" Classes="step">
+            <DockPanel>
+              <StackPanel Classes="keys">
+                <Border Classes="key"><TextBlock Text="V" /></Border>
+                <Border Classes="key"><TextBlock Text="S" /></Border>
+              </StackPanel>
+              <StackPanel Spacing="8">
+                <TextBlock Classes="h2" Text="{l:T Step_Refine}" TextWrapping="Wrap" />
+                <TextBlock Text="{l:T Intro_Refine}" TextWrapping="Wrap" />
+              </StackPanel>
+            </DockPanel>
+          </Border>
+          <Border Grid.Column="4" Classes="step">
+            <DockPanel>
+              <StackPanel Classes="keys">
+                <Border Classes="key"><TextBlock Text="1 … 9" /></Border>
+              </StackPanel>
+              <StackPanel Spacing="8">
+                <TextBlock Classes="h2" Text="{l:T Step_Assign}" TextWrapping="Wrap" />
+                <TextBlock Text="{l:T Intro_Assign}" TextWrapping="Wrap" />
+              </StackPanel>
+            </DockPanel>
+          </Border>
+        </Grid>
+
+        <Grid ColumnDefinitions="*,Auto">
+          <TextBlock Classes="dim" FontSize="13" Text="{l:T Intro_Footnote}" TextWrapping="Wrap" VerticalAlignment="Center" />
+          <Button Grid.Column="1" Classes="primary" Margin="20,0,0,0" Padding="22,10" Focusable="False"
+                  Command="{Binding CloseCommand}" Content="{l:T Intro_Start}" />
+        </Grid>
+      </StackPanel>
+    </Border>
+  </Panel>
+</UserControl>

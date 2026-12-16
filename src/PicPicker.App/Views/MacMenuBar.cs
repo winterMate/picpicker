@@ -130,6 +130,7 @@ internal sealed class MacMenuBar
 
         return
         [
+            Item("Menu_Introduction", _viewModel.ShowIntroductionCommand),
             Item("Menu_Shortcuts", _viewModel.ShowShortcutsCommand),
             new NativeMenuItemSeparator(),
             version,

@@ -611,4 +611,52 @@
   <data name="Overview_Assign" xml:space="preserve">
     <value>Lägg i album</value>
   </data>
+  <data name="Menu_Introduction" xml:space="preserve">
+    <value>Introduktion</value>
+  </data>
+  <data name="Intro_Title" xml:space="preserve">
+    <value>Välkommen till PicPicker</value>
+  </data>
+  <data name="Intro_Lead" xml:space="preserve">
+    <value>Tre steg leder från många bilder till de bästa. Originalen lämnas orörda: PicPicker kopierar bara.</value>
+  </data>
+  <data name="Intro_Select" xml:space="preserve">
+    <value>Titta på varje bild en gång och bestäm: behåll eller rata. Varje beslut går att ångra.</value>
+  </data>
+  <data name="Intro_Refine" xml:space="preserve">
+    <value>Gå igenom de behållna bilderna en gång till och ta bort de svagare. ”Spara urval” kopierar sedan de behållna bilderna till målmappen.</value>
+  </data>
+  <data name="Intro_Assign" xml:space="preserve">
+    <value>Fördela de behållna bilderna på album, till exempel ett per person. ”Slutför” skapar en mapp för varje album.</value>
+  </data>
+  <data name="Intro_Footnote" xml:space="preserve">
+    <value>Korta tips följer med de första stegen. Den här introduktionen finns i menyn ”Hjälp”; öppnas den därifrån kommer även tipsen tillbaka.</value>
+  </data>
+  <data name="Intro_Start" xml:space="preserve">
+    <value>Sätt igång</value>
+  </data>
+  <data name="Hint_Label" xml:space="preserve">
+    <value>Tips:</value>
+  </data>
+  <data name="Hint_Decide" xml:space="preserve">
+    <value>↑ behåller bilden, ↓ ratar den. Inget kopieras förrän du väljer ”Spara urval”.</value>
+  </data>
+  <data name="Hint_Refine" xml:space="preserve">
+    <value>Här visas bara de behållna bilderna. ↓ tar bort en bild ur urvalet, V går tillbaka till alla bilder.</value>
+  </data>
+  <data name="Hint_Undo" xml:space="preserve">
+    <value>Ångrat dig? {undo} tar tillbaka det senaste beslutet, ← går till bilden före.</value>
+  </data>
+  <data name="Hint_Save" xml:space="preserve">
+    <value>”Spara urval” kopierar de behållna bilderna till målmappen. Originalen ligger kvar där de är.</value>
+  </data>
+  <data name="Hint_Finalize" xml:space="preserve">
+    <value>”Slutför” skapar en mapp för varje album i målmappen och kopierar albumets bilder dit.</value>
+  </data>
+  <data name="Hint_GotIt" xml:space="preserve">
+    <value>Uppfattat</value>
+  </data>
+  <data name="Hint_NoMore" xml:space="preserve">
+    <value>Visa inga fler tips</value>
+  </data>
 </root>

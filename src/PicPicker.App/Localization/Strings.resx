@@ -611,4 +611,52 @@
   <data name="Overview_Assign" xml:space="preserve">
     <value>Assign</value>
   </data>
+  <data name="Menu_Introduction" xml:space="preserve">
+    <value>Introduction</value>
+  </data>
+  <data name="Intro_Title" xml:space="preserve">
+    <value>Welcome to PicPicker</value>
+  </data>
+  <data name="Intro_Lead" xml:space="preserve">
+    <value>Three steps take you from many pictures to the best ones. Your originals stay untouched: PicPicker only ever copies.</value>
+  </data>
+  <data name="Intro_Select" xml:space="preserve">
+    <value>Look at every picture once and decide: keep it or reject it. Every decision can be taken back.</value>
+  </data>
+  <data name="Intro_Refine" xml:space="preserve">
+    <value>Go through the kept pictures once more and take out the weaker ones. “Save selection” then copies the kept pictures into the target folder.</value>
+  </data>
+  <data name="Intro_Assign" xml:space="preserve">
+    <value>Put the kept pictures into albums, for example one for each person. “Finalize” creates a folder for every album.</value>
+  </data>
+  <data name="Intro_Footnote" xml:space="preserve">
+    <value>Short hints accompany your first steps. You find this introduction again in the “Help” menu; opening it there brings the hints back as well.</value>
+  </data>
+  <data name="Intro_Start" xml:space="preserve">
+    <value>Let’s go</value>
+  </data>
+  <data name="Hint_Label" xml:space="preserve">
+    <value>Tip:</value>
+  </data>
+  <data name="Hint_Decide" xml:space="preserve">
+    <value>↑ keeps the picture, ↓ rejects it. Nothing is copied until you choose “Save selection”.</value>
+  </data>
+  <data name="Hint_Refine" xml:space="preserve">
+    <value>Only the kept pictures are shown here. ↓ takes a picture out of the selection, V returns to all pictures.</value>
+  </data>
+  <data name="Hint_Undo" xml:space="preserve">
+    <value>Changed your mind? {undo} takes back the last decision, ← goes back to the picture before.</value>
+  </data>
+  <data name="Hint_Save" xml:space="preserve">
+    <value>“Save selection” copies the kept pictures into the target folder. Your originals stay where they are.</value>
+  </data>
+  <data name="Hint_Finalize" xml:space="preserve">
+    <value>“Finalize” creates a folder for every album in the target folder and copies the album’s pictures into it.</value>
+  </data>
+  <data name="Hint_GotIt" xml:space="preserve">
+    <value>Got it</value>
+  </data>
+  <data name="Hint_NoMore" xml:space="preserve">
+    <value>No more hints</value>
+  </data>
 </root>
