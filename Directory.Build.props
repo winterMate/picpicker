@@ -24,7 +24,7 @@
     <!-- The one place the version of the application is set. The application shows it, and the
          packaging scripts read it from here. It follows Semantic Versioning (https://semver.org);
          raise it with scripts/version.sh, see DEVELOPMENT.md, section "Version". -->
-    <Version>1.2.1</Version>
+    <Version>1.2.2</Version>
     <!-- Keeps the commit hash out of the version the application shows. -->
     <IncludeSourceRevisionInInformationalVersion>false</IncludeSourceRevisionInInformationalVersion>
   </PropertyGroup>

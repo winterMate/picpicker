@@ -167,10 +167,10 @@
     <value>Ouvrir le projet</value>
   </data>
   <data name="Setup_Error_NoSourceFolder" xml:space="preserve">
-    <value>Ajoutez au moins un dossier source.</value>
+    <value>Ajoute au moins un dossier source.</value>
   </data>
   <data name="Setup_Error_NoTargetFolder" xml:space="preserve">
-    <value>Choisissez un dossier cible.</value>
+    <value>Choisis un dossier cible.</value>
   </data>
   <data name="Setup_Error_DuplicateSourceFolder" xml:space="preserve">
     <value>Un dossier source figure deux fois dans la liste.</value>
@@ -179,7 +179,7 @@
     <value>Le dossier cible ne doit pas être l’un des dossiers source.</value>
   </data>
   <data name="Start_Subtitle" xml:space="preserve">
-    <value>Choisissez rapidement les meilleures images.</value>
+    <value>Choisis rapidement les meilleures images.</value>
   </data>
   <data name="Start_NewProject" xml:space="preserve">
     <value>Nouveau projet</value>
@@ -248,7 +248,7 @@
     <value>Voir toutes les images</value>
   </data>
   <data name="Review_AssignHint" xml:space="preserve">
-    <value>Une image peut figurer dans plusieurs albums. Choisissez à nouveau pour la retirer de l’album ; continuez avec →.</value>
+    <value>Une image peut figurer dans plusieurs albums. Choisis à nouveau pour la retirer de l’album ; continue avec →.</value>
   </data>
   <data name="Review_NoAssignment" xml:space="preserve">
     <value>Aucun album</value>
@@ -408,7 +408,7 @@
     <value>Images sans album</value>
   </data>
   <data name="Summary_ViewHint" xml:space="preserve">
-    <value>Cliquez sur un album pour parcourir ses images avant de finaliser.</value>
+    <value>Clique sur un album pour parcourir ses images avant de finaliser.</value>
   </data>
   <data name="Summary_ViewAllKept" xml:space="preserve">
     <value>Toutes les images gardées</value>
@@ -417,7 +417,7 @@
     <value>Aperçu – pas encore de projet</value>
   </data>
   <data name="Setup_Hint_FromPreview" xml:space="preserve">
-    <value>Pour garder, rejeter et attribuer des images, il faut un projet. Choisissez un dossier cible et un nom ; vos images restent où elles sont.</value>
+    <value>Pour garder, rejeter et attribuer des images, il faut un projet. Choisis un dossier cible et un nom ; tes images restent où elles sont.</value>
   </data>
   <data name="Finalize_Unassigned_Title" xml:space="preserve">
     <value>Images sans album</value>
@@ -495,7 +495,7 @@
     <value>Supprimer</value>
   </data>
   <data name="Recipients_Error_Empty" xml:space="preserve">
-    <value>Saisissez un nom.</value>
+    <value>Saisis un nom.</value>
   </data>
   <data name="Recipients_Error_TooLong" xml:space="preserve">
     <value>Le nom peut comporter au plus {max} caractères.</value>
@@ -606,7 +606,7 @@
     <value>{assigned} images gardées sur {kept} sont dans un album</value>
   </data>
   <data name="Overview_RefineHint" xml:space="preserve">
-    <value>Parcourez encore une fois les images gardées et retirez les moins bonnes.</value>
+    <value>Parcours encore une fois les images gardées et retire les moins bonnes.</value>
   </data>
   <data name="Overview_Assign" xml:space="preserve">
     <value>Attribuer</value>
@@ -618,19 +618,19 @@
     <value>Bienvenue dans PicPicker</value>
   </data>
   <data name="Intro_Lead" xml:space="preserve">
-    <value>Trois étapes mènent de nombreuses images aux meilleures. Vos originaux restent intacts : PicPicker ne fait que copier.</value>
+    <value>Trois étapes mènent de nombreuses images aux meilleures. Tes originaux restent intacts : PicPicker ne fait que copier.</value>
   </data>
   <data name="Intro_Select" xml:space="preserve">
-    <value>Regardez chaque image une fois et décidez : la garder ou la rejeter. Chaque décision peut être annulée.</value>
+    <value>Regarde chaque image une fois et décide : la garder ou la rejeter. Chaque décision peut être annulée.</value>
   </data>
   <data name="Intro_Refine" xml:space="preserve">
-    <value>Parcourez encore une fois les images gardées et retirez les moins bonnes. « Enregistrer la sélection » copie ensuite les images gardées dans le dossier cible.</value>
+    <value>Parcours encore une fois les images gardées et retire les moins bonnes. « Enregistrer la sélection » copie ensuite les images gardées dans le dossier cible.</value>
   </data>
   <data name="Intro_Assign" xml:space="preserve">
-    <value>Répartissez les images gardées dans des albums, par exemple un par personne. « Finaliser » crée un dossier pour chaque album.</value>
+    <value>Répartis les images gardées dans des albums, par exemple un par personne. « Finaliser » crée un dossier pour chaque album.</value>
   </data>
   <data name="Intro_Footnote" xml:space="preserve">
-    <value>De courtes astuces accompagnent vos premiers pas. Cette introduction se trouve dans le menu « Aide » ; l’ouvrir de là fait aussi revenir les astuces.</value>
+    <value>De courtes astuces accompagnent tes premiers pas. Cette introduction se trouve dans le menu « Aide » ; l’ouvrir de là fait aussi revenir les astuces.</value>
   </data>
   <data name="Intro_Start" xml:space="preserve">
     <value>C’est parti</value>
@@ -648,7 +648,7 @@
     <value>Changé d’avis ? {undo} annule la dernière décision, ← revient à l’image précédente.</value>
   </data>
   <data name="Hint_Save" xml:space="preserve">
-    <value>« Enregistrer la sélection » copie les images gardées dans le dossier cible. Vos originaux restent où ils sont.</value>
+    <value>« Enregistrer la sélection » copie les images gardées dans le dossier cible. Tes originaux restent où ils sont.</value>
   </data>
   <data name="Hint_Finalize" xml:space="preserve">
     <value>« Finaliser » crée dans le dossier cible un dossier pour chaque album et y copie ses images.</value>

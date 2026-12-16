@@ -167,10 +167,10 @@
     <value>Abrir proyecto</value>
   </data>
   <data name="Setup_Error_NoSourceFolder" xml:space="preserve">
-    <value>Añada al menos una carpeta de origen.</value>
+    <value>Añade al menos una carpeta de origen.</value>
   </data>
   <data name="Setup_Error_NoTargetFolder" xml:space="preserve">
-    <value>Elija una carpeta de destino.</value>
+    <value>Elige una carpeta de destino.</value>
   </data>
   <data name="Setup_Error_DuplicateSourceFolder" xml:space="preserve">
     <value>Una carpeta de origen aparece dos veces.</value>
@@ -179,7 +179,7 @@
     <value>La carpeta de destino no puede ser una de las carpetas de origen.</value>
   </data>
   <data name="Start_Subtitle" xml:space="preserve">
-    <value>Elija rápidamente las mejores imágenes.</value>
+    <value>Elige rápidamente las mejores imágenes.</value>
   </data>
   <data name="Start_NewProject" xml:space="preserve">
     <value>Nuevo proyecto</value>
@@ -248,7 +248,7 @@
     <value>Ver todas las imágenes</value>
   </data>
   <data name="Review_AssignHint" xml:space="preserve">
-    <value>Una imagen puede estar en varios álbumes. Elija de nuevo para quitarla del álbum; continúe con →.</value>
+    <value>Una imagen puede estar en varios álbumes. Elige de nuevo para quitarla del álbum; continúa con →.</value>
   </data>
   <data name="Review_NoAssignment" xml:space="preserve">
     <value>Sin álbum</value>
@@ -408,7 +408,7 @@
     <value>Imágenes sin álbum</value>
   </data>
   <data name="Summary_ViewHint" xml:space="preserve">
-    <value>Haga clic en un álbum para repasar sus imágenes antes de finalizar.</value>
+    <value>Haz clic en un álbum para repasar sus imágenes antes de finalizar.</value>
   </data>
   <data name="Summary_ViewAllKept" xml:space="preserve">
     <value>Todas las imágenes conservadas</value>
@@ -417,7 +417,7 @@
     <value>Vista previa: aún sin proyecto</value>
   </data>
   <data name="Setup_Hint_FromPreview" xml:space="preserve">
-    <value>Para conservar, descartar y asignar imágenes hace falta un proyecto. Elija una carpeta de destino y un nombre; sus imágenes se quedan donde están.</value>
+    <value>Para conservar, descartar y asignar imágenes hace falta un proyecto. Elige una carpeta de destino y un nombre; tus imágenes se quedan donde están.</value>
   </data>
   <data name="Finalize_Unassigned_Title" xml:space="preserve">
     <value>Imágenes sin álbum</value>
@@ -495,7 +495,7 @@
     <value>Eliminar</value>
   </data>
   <data name="Recipients_Error_Empty" xml:space="preserve">
-    <value>Introduzca un nombre.</value>
+    <value>Introduce un nombre.</value>
   </data>
   <data name="Recipients_Error_TooLong" xml:space="preserve">
     <value>El nombre puede tener como máximo {max} caracteres.</value>
@@ -606,7 +606,7 @@
     <value>{assigned} de {kept} imágenes conservadas están en un álbum</value>
   </data>
   <data name="Overview_RefineHint" xml:space="preserve">
-    <value>Repase las imágenes conservadas una vez más y retire las más flojas.</value>
+    <value>Repasa las imágenes conservadas una vez más y retira las más flojas.</value>
   </data>
   <data name="Overview_Assign" xml:space="preserve">
     <value>Asignar</value>
@@ -621,13 +621,13 @@
     <value>Tres pasos llevan de muchas imágenes a las mejores. Los originales no se tocan: PicPicker solo copia.</value>
   </data>
   <data name="Intro_Select" xml:space="preserve">
-    <value>Mire cada imagen una vez y decida: conservarla o descartarla. Cada decisión se puede deshacer.</value>
+    <value>Mira cada imagen una vez y decide: conservarla o descartarla. Cada decisión se puede deshacer.</value>
   </data>
   <data name="Intro_Refine" xml:space="preserve">
-    <value>Repase las imágenes conservadas y retire las más flojas. «Guardar selección» copia después las imágenes conservadas en la carpeta de destino.</value>
+    <value>Repasa las imágenes conservadas y retira las más flojas. «Guardar selección» copia después las imágenes conservadas en la carpeta de destino.</value>
   </data>
   <data name="Intro_Assign" xml:space="preserve">
-    <value>Reparta las imágenes conservadas en álbumes, por ejemplo uno por persona. «Finalizar» crea una carpeta por cada álbum.</value>
+    <value>Reparte las imágenes conservadas en álbumes, por ejemplo uno por persona. «Finalizar» crea una carpeta por cada álbum.</value>
   </data>
   <data name="Intro_Footnote" xml:space="preserve">
     <value>Unos breves consejos acompañan los primeros pasos. Esta introducción está en el menú «Ayuda»; al abrirla desde allí vuelven también los consejos.</value>
@@ -645,7 +645,7 @@
     <value>Aquí solo aparecen las imágenes conservadas. ↓ quita una imagen de la selección, V vuelve a todas las imágenes.</value>
   </data>
   <data name="Hint_Undo" xml:space="preserve">
-    <value>¿Ha cambiado de opinión? {undo} deshace la última decisión, ← vuelve a la imagen anterior.</value>
+    <value>¿Has cambiado de opinión? {undo} deshace la última decisión, ← vuelve a la imagen anterior.</value>
   </data>
   <data name="Hint_Save" xml:space="preserve">
     <value>«Guardar selección» copia las imágenes conservadas en la carpeta de destino. Los originales se quedan donde están.</value>

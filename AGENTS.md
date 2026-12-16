@@ -3,7 +3,8 @@
 This file provides guidance to coding agents when working with code in this repository.
 
 PicPicker is a cross-platform desktop application (Windows, macOS, Linux) for sorting out
-pictures, written in C# on .NET 10 with Avalonia. `README.md` is the guide for users;
+pictures, written in C# on .NET 10 with Avalonia. `README.md` is the guide for users,
+translated as `README.<language>.md` into every language of the application;
 `DEVELOPMENT.md` describes building, packaging and the layout of the repository; `SPEC.md` (in
 German) is the specification, with numbered requirements (`F1`, `F4a`, …) and acceptance
 criteria that the tests in `tests/.../Core` cover.
@@ -129,7 +130,9 @@ and an upgrade step in `ProjectFileUpgrade`, because older files are still read.
 - Every text the user sees comes from `Localization/Strings.resx` (English, the base) and
   `Strings.<language>.resx`, in XAML through the `{l:T Key}` markup extension, in view models through
   `Localizer`. A new text needs an entry in every `.resx`; `LocalizationTests` checks that
-  keys and placeholders match. Plurals use key suffixes selected by `PluralRules`.
+  keys and placeholders match. Plurals use key suffixes selected by `PluralRules`. Translations
+  address the user informally (German "du", Spanish "tú", French and Italian "tu", Swedish
+  "du"), in the application, the installer and the READMEs.
 - Keyboard shortcuts are defined in one place, `Input/ShortcutMap`; the help overlay
   (`ShortcutHelp`) is built from it. On macOS the menus go into the system menu bar (`Views/MacMenuBar`).
 
@@ -141,7 +144,10 @@ and an upgrade step in `ProjectFileUpgrade`, because older files are still read.
 - Package versions are managed centrally in `Directory.Packages.props`. JsonSchema.Net (8.0.5)
   and Magick.NET (14.17.2) are pinned on purpose, for a license and for Intel Macs; the comments
   there say why. Do not raise them.
-- Code, comments and documentation are in English; only `SPEC.md` and the German texts are not.
+- Code, comments and documentation are in English; only `SPEC.md`, the translated texts
+  (`Strings.<language>.resx`) and the translations of the README (`README.<language>.md`) are
+  not. A change to `README.md` goes into every translation in the same change; DEVELOPMENT.md
+  has the rules.
 - Text files are checked out with LF on every system (`.gitattributes`).
 - Commit messages carry no attribution or session lines of a coding agent: no `Co-Authored-By`
   naming Claude or Anthropic, no `Claude-Session`, no link to a session, no "Generated with

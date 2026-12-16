@@ -4,6 +4,22 @@ This file is for those who build or change PicPicker. What the application does 
 install it is described in [README.md](README.md); the full specification (in German) is in
 [SPEC.md](SPEC.md).
 
+The README exists once for every language the application speaks: `README.md` in English is the
+original, and `README.<language>.md` (`README.de.md`, `README.es.md`, `README.fr.md`,
+`README.it.md`, `README.sv.md`) are its translations. They are maintained together:
+
+- A change to `README.md` is made in every translation as part of the same change.
+- What the application shows (menus, buttons, steps, keys) is written exactly as in
+  `src/PicPicker.App/Localization/Strings.<language>.resx`, and "Open in PicPicker" as in
+  `packaging/windows/installer.nsi`. When such a text changes, the READMEs change with it.
+- Every variant starts with the same line of links to the others, with its own language in bold.
+- The translations address the reader informally, as the application does; see "Adding a
+  language".
+- A new language of the application gets a `README.<language>.md` and an entry in that line in
+  every variant.
+- Links, pictures, commands and file names are the same in every variant. The pictures show the
+  English interface.
+
 ## Build, test, run
 
 Requires the [.NET 10 SDK](https://dotnet.microsoft.com/download). On Linux, rendering
@@ -234,9 +250,9 @@ environment variable `PICPICKER_SCREENSHOTS` set to a folder, it saves a picture
 PICPICKER_SCREENSHOTS=artifacts/screenshots dotnet test
 ```
 
-The pictures in `docs/screenshots`, which `README.md` shows, are made this way: `select.jpg`
-from `05-review-kept.png`, `assign.jpg` from `10-assign.png` and `overview.png` from
-`11-assign-summary.png`. On Linux the album icons need a font with coloured emoji, for example
+The pictures in `docs/screenshots`, which `README.md` and its translations show, are made this
+way: `select.jpg` from `05-review-kept.png`, `assign.jpg` from `10-assign.png` and
+`overview.png` from `11-assign-summary.png`. On Linux the album icons need a font with coloured emoji, for example
 `fonts-noto-color-emoji`. Make them again when the look of these views changes.
 
 ## Layout of the repository
@@ -260,7 +276,8 @@ from `05-review-kept.png`, `assign.jpg` from `10-assign.png` and `overview.png` 
 | `scripts/installer-windows.sh` | Builds the installer for Windows from a package. |
 | `packaging/windows` | `installer.nsi`, the definition of the installer for Windows. |
 | `packaging/macos` | `Info.plist` of the application bundle and the Finder quick action "Open in PicPicker". |
-| `docs/screenshots` | The pictures shown in `README.md`. |
+| `README.md`, `README.<language>.md` | The guide for users, in English and in every other language of the application. |
+| `docs/screenshots` | The pictures shown in `README.md` and its translations. |
 
 Inside `PicPicker.Core`:
 
@@ -292,6 +309,13 @@ example `Strings.pt.resx`) and translate the values. Set `PluralRule` to the rul
 language (see `PluralRules.cs`) and add further plural forms (`_few`, `_many`) where the language
 needs them. The language then appears in the "Language" menu; no code needs to change. The
 tests in `LocalizationTests` check that keys and placeholders match the English texts.
+
+The translations address the user informally, in the application, the installer and the
+READMEs alike: "du" in German, "tú" in Spanish, "tu" in French and Italian, "du" in Swedish,
+never "Sie", "usted", "vous" or "Lei". A new language uses the form that reads the same way.
+Texts that address nobody (labels, messages, instructions in the infinitive) stay as they are.
+The names of things the operating system shows, such as "Windows protegió su PC", are quoted
+as the system writes them. Add a `README.<language code>.md` as well; see the top of this file.
 
 ## Third-party libraries
 

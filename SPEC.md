@@ -308,7 +308,7 @@ Das Format der Projektdatei ist durch ein JSON-Schema verbindlich definiert. Bei
 
 ### 9.1 Sprache des Codes
 
-- **C1** Englisch ist die Sprache für alles, was im Repository geschrieben wird: Bezeichner (Namensräume, Typen, Methoden, Variablen), Kommentare und XML-Dokumentation, Datei- und Ordnernamen, Testnamen, Commit-Nachrichten, README und Entwicklerdokumentation.
+- **C1** Englisch ist die Sprache für alles, was im Repository geschrieben wird: Bezeichner (Namensräume, Typen, Methoden, Variablen), Kommentare und XML-Dokumentation, Datei- und Ordnernamen, Testnamen, Commit-Nachrichten, README und Entwicklerdokumentation. Das README gibt es zusätzlich als Übersetzung in jeder weiteren Sprache der Oberfläche (`README.<Sprache>.md`); das englische `README.md` ist die Vorlage.
 - **C2** Ebenfalls Englisch und nicht übersetzt sind alle technischen Texte: Log-Ausgaben, Texte von Ausnahmen, die Schlüssel der Übersetzungen, die Feldnamen und Werte der Projektdatei sowie `title` und `description` im JSON-Schema.
 - **C3** Deutsche Texte stehen ausschließlich in den deutschen Sprachressourcen (Abschnitt 9.2) und in dieser Spezifikation. Die in der Spezifikation verwendeten deutschen Begriffe (Abschnitt 3) werden im Code einheitlich englisch benannt: Projekt → *project*, Quellordner → *source folder*, Zielordner → *target folder*, Entscheidung → *decision* (*open*, *keep*, *reject*), Verfeinern → *refine*, Auswahl speichern → *save selection*, Album → *recipient*, Zuordnung → *assignment*, Finalisieren → *finalize*.
 

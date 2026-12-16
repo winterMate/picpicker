@@ -416,7 +416,7 @@
     <value>Schnellansicht – noch kein Projekt</value>
   </data>
   <data name="Setup_Hint_FromPreview" xml:space="preserve">
-    <value>Zum Behalten, Verwerfen und Zuordnen von Bildern braucht es ein Projekt. Wählen Sie einen Zielordner und einen Namen; Ihre Bilder bleiben, wo sie sind.</value>
+    <value>Zum Behalten, Verwerfen und Zuordnen von Bildern braucht es ein Projekt. Wähle einen Zielordner und einen Namen; deine Bilder bleiben, wo sie sind.</value>
   </data>
   <data name="Finalize_Unassigned_Title" xml:space="preserve">
     <value>Bilder ohne Album</value>
@@ -617,7 +617,7 @@
     <value>Willkommen bei PicPicker</value>
   </data>
   <data name="Intro_Lead" xml:space="preserve">
-    <value>In drei Schritten von vielen Bildern zu den besten. Ihre Originale bleiben unangetastet: PicPicker kopiert ausschließlich.</value>
+    <value>In drei Schritten von vielen Bildern zu den besten. Deine Originale bleiben unangetastet: PicPicker kopiert ausschließlich.</value>
   </data>
   <data name="Intro_Select" xml:space="preserve">
     <value>Jedes Bild einmal ansehen und entscheiden: behalten oder verwerfen. Jede Entscheidung lässt sich zurücknehmen.</value>
