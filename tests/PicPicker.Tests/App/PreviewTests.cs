@@ -162,6 +162,52 @@ public class PreviewTests
     }
 
     [Fact]
+    public async Task A_new_project_asked_for_in_the_preview_starts_with_the_folder_as_source_folder()
+    {
+        await using var harness = new WindowHarness();
+        var camera = harness.CreatePictures("camera", "a.jpg", "b.jpg");
+        await harness.Window.StartAsync(Path.Combine(camera, "b.jpg"));
+
+        harness.Window.Handle(new Shortcut(ShortcutAction.NewProject));
+
+        var setup = await SetupPageAsync(harness);
+        Assert.False(setup.HasHint);
+        Assert.Equal([camera], setup.SourceFolders.Select(folder => folder.Path));
+
+        await ChooseTargetAndConfirmAsync(harness, setup, "selection", review => review.TotalCount == 2);
+        Assert.False(harness.Review.IsPreview);
+    }
+
+    [Fact]
+    public async Task The_folder_stays_the_source_folder_of_a_new_project_after_the_preview_is_closed()
+    {
+        await using var harness = new WindowHarness();
+        var camera = harness.CreatePictures("camera", "a.jpg");
+        await harness.Window.StartAsync(camera);
+        await harness.Window.CloseProjectCommand.ExecuteAsync(null);
+        Assert.IsType<StartViewModel>(harness.Window.CurrentPage);
+
+        harness.Window.NewProjectCommand.Execute(null);
+
+        var setup = await SetupPageAsync(harness);
+        Assert.Equal([camera], setup.SourceFolders.Select(folder => folder.Path));
+    }
+
+    [Fact]
+    public async Task Once_a_project_is_open_a_new_project_no_longer_starts_with_the_folder()
+    {
+        await using var harness = new WindowHarness();
+        await harness.Window.StartAsync(harness.CreatePictures("camera", "a.jpg"));
+        harness.Review.KeepCommand.Execute(null);
+        await ChooseTargetAndConfirmAsync(harness, await SetupPageAsync(harness), "selection", review => review.KeptCount == 1);
+
+        harness.Window.NewProjectCommand.Execute(null);
+
+        var setup = await SetupPageAsync(harness);
+        Assert.Empty(setup.SourceFolders);
+    }
+
+    [Fact]
     public async Task Leaving_the_preview_asks_nothing_and_leaves_nothing_behind()
     {
         await using var harness = new WindowHarness();

@@ -33,6 +33,12 @@ internal sealed partial class MainWindowViewModel : ViewModelBase
     private AppSettings _settings;
     private ReviewViewModel? _review;
 
+    /// <summary>
+    /// The folder the application was started with, as long as no project came of it: a new
+    /// project begins with it as its source folder. Null if there is none.
+    /// </summary>
+    private string? _startFolder;
+
     /// <summary>Creates the window's view model. Call <see cref="StartAsync"/> to show the first page.</summary>
     public MainWindowViewModel(Localizer texts, AppServices services)
     {
@@ -124,7 +130,8 @@ internal sealed partial class MainWindowViewModel : ViewModelBase
     /// Shows the first page. Without an argument that is the start page, or straight the page for
     /// a new project if no project is known yet; on the very first start the introduction lies on
     /// top of it. With a path as argument it is the project stored there, or else a preview of the
-    /// images in that folder (for a file: the folder it lies in).
+    /// images in that folder (for a file: the folder it lies in). That folder is also the source
+    /// folder a new project starts with, until a project is open.
     /// </summary>
     public async Task StartAsync(string? pathArgument)
     {
@@ -229,7 +236,13 @@ internal sealed partial class MainWindowViewModel : ViewModelBase
     [RelayCommand]
     private async Task NewProjectAsync()
     {
-        var setup = new ProjectSetupViewModel(_texts, _shell, _services.FolderPicker, _services.FileSystem, _projects.ProjectExistsIn);
+        var setup = new ProjectSetupViewModel(
+            _texts,
+            _shell,
+            _services.FolderPicker,
+            _services.FileSystem,
+            _projects.ProjectExistsIn,
+            _startFolder is null ? null : [_startFolder]);
         var result = await ShowSetupPageAsync(setup);
         if (result is null || !await TryLeaveProjectAsync())
         {
@@ -269,6 +282,7 @@ internal sealed partial class MainWindowViewModel : ViewModelBase
     /// <summary>Shows the images of a folder without a project, starting at the given image if there is one.</summary>
     private async Task ShowPreviewAsync(string folder, string? imagePath)
     {
+        _startFolder = Core.IO.PathRules.Normalize(folder);
         await ShowProjectAsync(_projects.OpenPreview(folder));
         if (imagePath is not null)
         {
@@ -566,6 +580,12 @@ internal sealed partial class MainWindowViewModel : ViewModelBase
         _review = review;
         CurrentPage = review;
         RaiseProjectChanged();
+
+        if (!review.IsPreview)
+        {
+            // The start folder has served its purpose, or the user turned to another project.
+            _startFolder = null;
+        }
 
         if (!await review.LoadImagesAsync())
         {
